@@ -9,8 +9,7 @@ import ProfileImage from "./components/profile-image"
 import ThemeToggle from "./components/theme-toggle"
 import SkillsTabs from "./components/skills-tabs"
 
-const basePath = process.env.NODE_ENV === 'production' ? '/sumedha-parande-portfolio' : ''
-const resumePath = `${basePath}/Sumedha_Parande_Resume_Generic.pdf`
+const resumePath = '/Sumedha_Parande_Resume_Generic.pdf'
 
 export default function Home() {
   return (
@@ -368,16 +367,16 @@ export default function Home() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {[
-                  { title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", month: "December", year: "2023", image: `${basePath}/certifications/AWS Certified Cloud Practitioner_page-0001.jpg` },
-                  { title: "AWS Cloud Practitioner — Infosys", issuer: "Infosys (AWS)", month: "November", year: "2023", image: `${basePath}/certifications/AWS Cloud Practitioner - Infosys_page-0001.jpg` },
-                  { title: "MasterClass: Software Testing with Jira & Agile", issuer: "Udemy", month: "November", year: "2023", image: `${basePath}/certifications/MasterClass Software Testing with Jira & Agile.jpg` },
-                  { title: "MySQL Associate", issuer: "Infosys", month: "September", year: "2022", image: `${basePath}/certifications/MySQL Associate_page-0001.jpg` },
-                  { title: "Java SE8 Developer", issuer: "Infosys", month: "October", year: "2022", image: `${basePath}/certifications/Java SE8 Developer_page-0001.jpg` },
-                  { title: "JavaScript Developer", issuer: "Infosys", month: "August", year: "2022", image: `${basePath}/certifications/JavaScript Developer_page-0001.jpg` },
-                  { title: "API Testing with Postman", issuer: "Infosys", month: "June", year: "2022", image: `${basePath}/certifications/API_Testing_With_Postman.jpeg` },
-                  { title: "Selenium Webdriver", issuer: "Infosys", month: "July", year: "2022", image: `${basePath}/certifications/Selenium Webdriver.jpeg` },
-                  { title: "Learn Test Management Using HP ALM", issuer: "Infosys", month: "May", year: "2022", image: `${basePath}/certifications/Learn Test Management Using HP ALM.jpeg` },
-                  { title: "Adobe Experience Manager", issuer: "Infosys", month: "April", year: "2022", image: `${basePath}/certifications/Adobe Experience Manager_page-0001.jpg` },
+                  { title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", month: "December", year: "2023", image: `/certifications/AWS Certified Cloud Practitioner_page-0001.jpg` },
+                  { title: "AWS Cloud Practitioner — Infosys", issuer: "Infosys (AWS)", month: "November", year: "2023", image: `/certifications/AWS Cloud Practitioner - Infosys_page-0001.jpg` },
+                  { title: "MasterClass: Software Testing with Jira & Agile", issuer: "Udemy", month: "November", year: "2023", image: `/certifications/MasterClass Software Testing with Jira & Agile.jpg` },
+                  { title: "MySQL Associate", issuer: "Infosys", month: "September", year: "2022", image: `/certifications/MySQL Associate_page-0001.jpg` },
+                  { title: "Java SE8 Developer", issuer: "Infosys", month: "October", year: "2022", image: `/certifications/Java SE8 Developer_page-0001.jpg` },
+                  { title: "JavaScript Developer", issuer: "Infosys", month: "August", year: "2022", image: `/certifications/JavaScript Developer_page-0001.jpg` },
+                  { title: "API Testing with Postman", issuer: "Infosys", month: "June", year: "2022", image: `/certifications/API_Testing_With_Postman.jpeg` },
+                  { title: "Selenium Webdriver", issuer: "Infosys", month: "July", year: "2022", image: `/certifications/Selenium Webdriver.jpeg` },
+                  { title: "Learn Test Management Using HP ALM", issuer: "Infosys", month: "May", year: "2022", image: `/certifications/Learn Test Management Using HP ALM.jpeg` },
+                  { title: "Adobe Experience Manager", issuer: "Infosys", month: "April", year: "2022", image: `/certifications/Adobe Experience Manager_page-0001.jpg` },
                 ].map((cert, i) => (
                   <Card key={i} className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden hover:shadow-lg transition-all duration-300 group">
                     <div className="relative h-48 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-slate-700 dark:to-slate-800 p-4 flex items-center justify-center">
