@@ -36,16 +36,7 @@ export default function Home() {
                   </a>
                 ))}
               </nav>
-              <div className="flex items-center gap-2">
-                <ThemeToggle />
-                <Button variant="outline" size="sm" className="hidden md:flex border-purple-600 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 dark:border-purple-500 dark:text-purple-400 transition-all hover:scale-105 group">
-                  <Download className="mr-2 h-4 w-4" />
-                  <a href={resumePath} target="_blank" rel="noopener noreferrer">
-                    Resume
-                  </a>
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </div>
+              <ThemeToggle />
             </div>
           </div>
         </header>
