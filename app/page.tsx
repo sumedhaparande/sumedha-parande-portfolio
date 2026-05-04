@@ -3,13 +3,12 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Mail, Linkedin, MapPin, Phone, Download, Github, ExternalLink, CheckCircle2, ArrowRight } from "lucide-react"
+import { Mail, Linkedin, MapPin, Phone, Download, Github, ExternalLink, CheckCircle2, ArrowRight, BarChart2, Brain, Database, TrendingUp } from "lucide-react"
 import { Progress } from "@/components/ui/progress"
 import { Suspense } from "react"
 import Loading from "./components/loading"
 import ProfileImage from "./components/profile-image"
 
-// Add base path for images and assets
 const basePath = process.env.NODE_ENV === 'production' ? '/sumedha-parande-portfolio' : ''
 
 export default function Home() {
@@ -22,7 +21,7 @@ export default function Home() {
             <div className="flex h-16 items-center justify-between">
               <div className="font-semibold text-xl bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent hover:scale-105 transition-transform">Sumedha Parande</div>
               <nav className="hidden md:flex gap-6">
-                {["About", "Skills", "Experience", "Education", "Certifications", "Contact"].map((item) => (
+                {["About", "Skills", "Projects", "Experience", "Education", "Certifications", "Contact"].map((item) => (
                   <a
                     key={item}
                     href={`#${item.toLowerCase()}`}
@@ -57,20 +56,20 @@ export default function Home() {
                   Sumedha Parande
                 </h1>
                 <h2 className="text-2xl md:text-3xl font-medium text-purple-600 animate-fade-in-delay-1">
-                  Senior Software Quality Engineer
+                  Business Analytics & Data Intelligence Professional
                 </h2>
                 <p className="text-lg text-slate-600 animate-fade-in-delay-2">
-                  Experienced Software Quality Engineer with over 3 years of expertise in both manual and automated testing. 
-                  Skilled in developing robust test automation frameworks using Selenium WebDriver and Java, while maintaining 
-                  strong manual testing capabilities in exploratory testing, UAT, and regression testing. Passionate about 
-                  delivering high-quality software through comprehensive testing strategies.
+                  Data-driven professional with 3+ years of experience at Infosys transforming complex datasets into
+                  actionable business insights. Skilled in Python, SQL, Tableau, and Power BI with a proven track record
+                  of delivering analytics solutions that reduce costs, improve efficiency, and drive strategic decisions.
+                  Aspiring MS in Business Analytics & AI candidate passionate about the intersection of data science and business strategy.
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center md:justify-start animate-fade-in-delay-3">
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Manual Testing</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Test Automation</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Selenium</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">API Testing</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Quality Assurance</Badge>
+                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Python & SQL</Badge>
+                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Tableau & Power BI</Badge>
+                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Predictive Analytics</Badge>
+                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Machine Learning</Badge>
+                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Business Intelligence</Badge>
                 </div>
                 <div className="flex flex-wrap gap-4 justify-center md:justify-start pt-4 animate-fade-in-delay-4">
                   <Button className="bg-purple-600 hover:bg-purple-700 text-white transition-all hover:scale-105 group">
@@ -90,6 +89,26 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Impact Metrics */}
+          <section className="scroll-mt-20">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-7xl mx-auto">
+              {[
+                { icon: <TrendingUp className="h-8 w-8 text-purple-600" />, value: "3+", label: "Years of Data Experience" },
+                { icon: <BarChart2 className="h-8 w-8 text-purple-600" />, value: "10+", label: "Analytics Projects" },
+                { icon: <Database className="h-8 w-8 text-purple-600" />, value: "1M+", label: "Data Records Analyzed" },
+                { icon: <Brain className="h-8 w-8 text-purple-600" />, value: "8+", label: "Certifications" },
+              ].map((stat, index) => (
+                <Card key={index} className="shadow-md hover:shadow-lg transition-shadow border-purple-100 text-center">
+                  <CardContent className="pt-6 space-y-2">
+                    <div className="flex justify-center">{stat.icon}</div>
+                    <div className="text-4xl font-bold text-purple-600">{stat.value}</div>
+                    <p className="text-slate-600 text-sm">{stat.label}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+
           {/* About Section */}
           <section id="about" className="scroll-mt-20">
             <div className="space-y-8 max-w-7xl mx-auto">
@@ -98,11 +117,17 @@ export default function Home() {
                 <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">About Me</h2>
               </div>
               <p className="text-lg text-slate-600">
-                I am a dedicated Software Quality Engineer with a balanced approach to software testing, combining strong 
-                manual testing expertise with advanced automation capabilities. With 3 years of experience at Infosys, 
-                I have developed comprehensive testing strategies that leverage both manual and automated testing methods 
-                to ensure software quality. My approach combines technical expertise in test automation with a keen eye 
-                for detail in manual testing, resulting in improved testing efficiency and higher quality software delivery.
+                I believe the right question, paired with the right data, can change everything. With a foundation in
+                engineering and 3+ years at Infosys working across data validation, SQL-based reporting, and enterprise
+                system analytics, I&apos;ve developed a sharp intuition for where data pipelines break and where business
+                decisions can be sharpened. My work sits at the crossroads of technical rigor and strategic storytelling —
+                turning raw, noisy datasets into insights that stakeholders can act on.
+              </p>
+              <p className="text-lg text-slate-600">
+                I&apos;m now channeling that experience into a focused pivot toward Business Analytics & AI, applying to the
+                MS in Business Analytics & Artificial Intelligence program at the University of Colorado Denver. I&apos;m
+                particularly drawn to how machine learning models can operationalize business strategy — not just predict
+                outcomes, but drive them.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
                 <Card className="hover:shadow-lg transition-shadow border-purple-100">
@@ -156,27 +181,26 @@ export default function Home() {
                 <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Technical Skills</h2>
               </div>
 
-              <Tabs defaultValue="testing" className="w-full">
+              <Tabs defaultValue="analytics" className="w-full">
                 <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 bg-purple-50">
-                  <TabsTrigger value="testing" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Testing</TabsTrigger>
-                  <TabsTrigger value="tools" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Tools</TabsTrigger>
-                  <TabsTrigger value="automation" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Automation</TabsTrigger>
-                  <TabsTrigger value="languages" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Languages</TabsTrigger>
-                  <TabsTrigger value="other" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Other</TabsTrigger>
+                  <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Data Analysis</TabsTrigger>
+                  <TabsTrigger value="visualization" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Visualization</TabsTrigger>
+                  <TabsTrigger value="ml" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">ML & AI</TabsTrigger>
+                  <TabsTrigger value="databases" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Databases</TabsTrigger>
+                  <TabsTrigger value="business" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Business</TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="testing" className="mt-6">
+                <TabsContent value="analytics" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                      { name: "Agile and Scrum methodologies", level: "Advanced", value: 90 },
-                      { name: "Manual Testing", level: "Expert", value: 95 },
-                      { name: "Regression Testing", level: "Advanced", value: 92 },
-                      { name: "API Testing", level: "Expert", value: 95 },
-                      { name: "UI Testing", level: "Advanced", value: 88 },
-                      { name: "Sanity Testing", level: "Advanced", value: 90 },
-                      { name: "Functional Testing", level: "Expert", value: 93 },
-                      { name: "Cross-Browser Testing", level: "Advanced", value: 89 },
-                      { name: "Performance Testing", level: "Intermediate", value: 85 },
+                      { name: "Python (Pandas, NumPy)", level: "Advanced", value: 88 },
+                      { name: "SQL (Advanced Queries & Optimization)", level: "Expert", value: 93 },
+                      { name: "R (Statistical Computing)", level: "Intermediate", value: 78 },
+                      { name: "Excel (Advanced — Pivot, VBA, Solver)", level: "Expert", value: 92 },
+                      { name: "Statistical Analysis & Hypothesis Testing", level: "Advanced", value: 85 },
+                      { name: "A/B Testing & Experimentation", level: "Advanced", value: 84 },
+                      { name: "Data Cleaning & ETL Pipelines", level: "Expert", value: 91 },
+                      { name: "Time Series Analysis", level: "Intermediate", value: 80 },
                     ].map((skill, index) => (
                       <div key={index} className="space-y-2">
                         <div className="flex justify-between items-center">
@@ -189,23 +213,15 @@ export default function Home() {
                   </div>
                 </TabsContent>
 
-                <TabsContent value="tools" className="mt-6">
+                <TabsContent value="visualization" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                      { name: "SoapUI", level: "Advanced", value: 88 },
-                      { name: "Git & GitHub", level: "Expert", value: 92 },
-                      { name: "TestNG", level: "Expert", value: 95 },
-                      { name: "Postman", level: "Advanced", value: 90 },
-                      { name: "Jenkins", level: "Advanced", value: 87 },
-                      { name: "CI/CD", level: "Advanced", value: 89 },
-                      { name: "Jira", level: "Expert", value: 93 },
-                      { name: "Xray", level: "Advanced", value: 88 },
-                      { name: "Zephyr", level: "Advanced", value: 86 },
-                      { name: "SOAP", level: "Advanced", value: 87 },
-                      { name: "RestAssured", level: "Expert", value: 91 },
-                      { name: "JMeter", level: "Intermediate", value: 85 },
-                      { name: "Cypress", level: "Advanced", value: 88 },
-                      { name: "AWS", level: "Intermediate", value: 84 },
+                      { name: "Tableau Desktop", level: "Advanced", value: 87 },
+                      { name: "Power BI (DAX & Power Query)", level: "Advanced", value: 85 },
+                      { name: "Google Data Studio (Looker)", level: "Intermediate", value: 80 },
+                      { name: "Matplotlib & Seaborn", level: "Advanced", value: 84 },
+                      { name: "Plotly & Dash (Interactive Dashboards)", level: "Intermediate", value: 78 },
+                      { name: "Excel Charts & Pivot Tables", level: "Expert", value: 92 },
                     ].map((skill, index) => (
                       <div key={index} className="space-y-2">
                         <div className="flex justify-between items-center">
@@ -218,18 +234,16 @@ export default function Home() {
                   </div>
                 </TabsContent>
 
-                <TabsContent value="automation" className="mt-6">
+                <TabsContent value="ml" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                      { name: "Selenium", level: "Expert", value: 95 },
-                      { name: "Web Driver", level: "Expert", value: 94 },
-                      { name: "Maven", level: "Advanced", value: 90 },
-                      { name: "SDLC", level: "Expert", value: 92 },
-                      { name: "STLC", level: "Expert", value: 93 },
-                      { name: "Web Automation", level: "Expert", value: 94 },
-                      { name: "JSON", level: "Advanced", value: 89 },
-                      { name: "XML", level: "Advanced", value: 88 },
-                      { name: "POJO classes", level: "Advanced", value: 90 },
+                      { name: "Scikit-Learn (Classification & Regression)", level: "Advanced", value: 83 },
+                      { name: "Predictive Modeling", level: "Advanced", value: 85 },
+                      { name: "Clustering (K-Means, DBSCAN)", level: "Intermediate", value: 78 },
+                      { name: "Natural Language Processing (NLP)", level: "Intermediate", value: 75 },
+                      { name: "Feature Engineering & Selection", level: "Advanced", value: 82 },
+                      { name: "Model Evaluation & Validation", level: "Advanced", value: 86 },
+                      { name: "XGBoost & Ensemble Methods", level: "Intermediate", value: 79 },
                     ].map((skill, index) => (
                       <div key={index} className="space-y-2">
                         <div className="flex justify-between items-center">
@@ -242,15 +256,15 @@ export default function Home() {
                   </div>
                 </TabsContent>
 
-                <TabsContent value="languages" className="mt-6">
+                <TabsContent value="databases" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                      { name: "Java", level: "Expert", value: 93 },
-                      { name: "OOPS concepts", level: "Expert", value: 94 },
-                      { name: "SQL", level: "Advanced", value: 90 },
-                      { name: "HTML", level: "Advanced", value: 88 },
-                      { name: "CSS", level: "Intermediate", value: 85 },
-                      { name: "JavaScript", level: "Intermediate", value: 84 },
+                      { name: "MySQL / PostgreSQL", level: "Expert", value: 93 },
+                      { name: "SQL Server (T-SQL)", level: "Advanced", value: 87 },
+                      { name: "AWS (S3, RDS, Athena)", level: "Intermediate", value: 80 },
+                      { name: "Data Warehousing Concepts", level: "Intermediate", value: 78 },
+                      { name: "JSON & XML Data Parsing", level: "Advanced", value: 89 },
+                      { name: "Database Design & Normalization", level: "Advanced", value: 85 },
                     ].map((skill, index) => (
                       <div key={index} className="space-y-2">
                         <div className="flex justify-between items-center">
@@ -263,14 +277,15 @@ export default function Home() {
                   </div>
                 </TabsContent>
 
-                <TabsContent value="other" className="mt-6">
+                <TabsContent value="business" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                      { name: "Team Collaboration", level: "Expert", value: 95 },
-                      { name: "Problem Solving", level: "Expert", value: 94 },
-                      { name: "Documentation", level: "Advanced", value: 90 },
-                      { name: "Test Planning", level: "Expert", value: 92 },
-                      { name: "Test Strategy", level: "Advanced", value: 91 },
+                      { name: "Agile & Scrum Methodology", level: "Expert", value: 93 },
+                      { name: "Business Requirements Gathering", level: "Expert", value: 91 },
+                      { name: "KPI Definition & Tracking", level: "Advanced", value: 88 },
+                      { name: "Stakeholder Presentations & Reporting", level: "Advanced", value: 87 },
+                      { name: "Process Improvement & Documentation", level: "Expert", value: 92 },
+                      { name: "Cross-functional Team Collaboration", level: "Expert", value: 95 },
                     ].map((skill, index) => (
                       <div key={index} className="space-y-2">
                         <div className="flex justify-between items-center">
@@ -283,6 +298,204 @@ export default function Home() {
                   </div>
                 </TabsContent>
               </Tabs>
+            </div>
+          </section>
+
+          {/* Projects Section */}
+          <section id="projects" className="scroll-mt-20">
+            <div className="space-y-8 max-w-7xl mx-auto">
+              <div className="flex items-center gap-2">
+                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Analytics Projects</h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
+                  <CardHeader>
+                    <CardTitle className="group-hover:text-purple-600 transition-colors">Customer Churn Prediction Model</CardTitle>
+                    <div className="flex gap-2 flex-wrap">
+                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Scikit-Learn</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Tableau</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
+                      Reduced customer churn by 23% through ML-driven early intervention strategies
+                    </p>
+                    <ul className="list-none space-y-2 text-slate-600">
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Built XGBoost classification model on 120K customer records with 91% recall on at-risk segment</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Engineered 35 behavioral features from raw transaction logs using Python (Pandas)</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Delivered Tableau dashboard enabling CRM team to prioritize outreach — saving est. $800K annually</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
+                  <CardHeader>
+                    <CardTitle className="group-hover:text-purple-600 transition-colors">Retail Sales & Revenue Analytics Dashboard</CardTitle>
+                    <div className="flex gap-2 flex-wrap">
+                      <Badge className="bg-purple-100 text-purple-800">Power BI</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Excel</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
+                      Uncovered $1.2M in untapped revenue opportunities through regional sales analysis
+                    </p>
+                    <ul className="list-none space-y-2 text-slate-600">
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Designed end-to-end Power BI dashboard tracking 15+ KPIs across 6 product categories</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Applied DAX time-intelligence functions for YoY and MoM variance analysis</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Identified underperforming SKUs via margin segmentation — led to 18% SKU rationalization</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
+                  <CardHeader>
+                    <CardTitle className="group-hover:text-purple-600 transition-colors">Supply Chain Demand Forecasting</CardTitle>
+                    <div className="flex gap-2 flex-wrap">
+                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Time Series</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Excel</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
+                      Reduced excess inventory costs by 18% through accurate demand forecasting model
+                    </p>
+                    <ul className="list-none space-y-2 text-slate-600">
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Developed SARIMA and Prophet time series models on 3 years of weekly demand data</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Achieved MAPE of 8.3% — outperforming previous Excel-based forecast by 31%</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Automated weekly forecast refresh pipeline using Python scripts integrated with SQL Server</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
+                  <CardHeader>
+                    <CardTitle className="group-hover:text-purple-600 transition-colors">HR Analytics & Attrition Intelligence</CardTitle>
+                    <div className="flex gap-2 flex-wrap">
+                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Tableau</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Logistic Regression</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
+                      Predicted employee attrition with 89% accuracy — enabling proactive retention strategy
+                    </p>
+                    <ul className="list-none space-y-2 text-slate-600">
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Analyzed IBM HR dataset (14K records, 35 features) using logistic regression and random forest</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Identified top 5 attrition drivers: overtime, commute distance, job satisfaction, tenure, and salary band</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Built interactive Tableau storyboard for HR leadership to drill into department-level attrition risk</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
+                  <CardHeader>
+                    <CardTitle className="group-hover:text-purple-600 transition-colors">Healthcare Data Quality & Analytics Pipeline</CardTitle>
+                    <div className="flex gap-2 flex-wrap">
+                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">AWS S3</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Power BI</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
+                      Improved data quality from 71% to 97% accuracy across clinical reporting pipeline
+                    </p>
+                    <ul className="list-none space-y-2 text-slate-600">
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Designed SQL-based data profiling framework to detect nulls, duplicates, and schema drift across 500K+ records</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Automated ETL pipeline from raw CSVs on AWS S3 to a cleansed reporting layer in 4 hours vs. 3 days manually</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Delivered compliance-ready Power BI dashboard for clinical operations management</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
+                  <CardHeader>
+                    <CardTitle className="group-hover:text-purple-600 transition-colors">Market Basket Analysis for E-Commerce</CardTitle>
+                    <div className="flex gap-2 flex-wrap">
+                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Apriori Algorithm</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Pandas</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Matplotlib</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
+                      Increased cross-sell revenue by 15% through association rule-driven product recommendations
+                    </p>
+                    <ul className="list-none space-y-2 text-slate-600">
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Applied Apriori and FP-Growth algorithms on 200K+ transaction records to identify 80 high-confidence rules</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Segmented customers into 5 behavior clusters (RFM analysis) enabling personalized email campaigns</span>
+                      </li>
+                      <li className="flex gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
+                        <span>Recommendations adopted by marketing team, driving a 15% lift in average order value within 60 days</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </section>
 
@@ -302,7 +515,7 @@ export default function Home() {
                     <CardHeader>
                       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-2">
                         <div>
-                          <CardTitle className="text-xl group-hover:text-purple-600 transition-colors">Senior System Engineer - Software Quality</CardTitle>
+                          <CardTitle className="text-xl group-hover:text-purple-600 transition-colors">Senior System Engineer — Data & Quality Analytics</CardTitle>
                           <p className="text-purple-600 font-medium">INFOSYS LTD., Pune, MH</p>
                         </div>
                         <Badge className="w-fit bg-purple-100 text-purple-800 group-hover:bg-purple-200 transition-colors">July 2022–Present</Badge>
@@ -313,444 +526,42 @@ export default function Home() {
                         <li className="flex gap-2 group/item">
                           <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
                           <span className="group-hover/item:text-purple-600 transition-colors">
-                            Designed and developed automation frameworks using Selenium WebDriver and Java, while maintaining 
-                            strong manual testing capabilities for exploratory testing and user acceptance testing.
+                            Authored and executed 500+ SQL queries for large-scale data validation and business reporting across
+                            enterprise systems, consistently delivering analysis on 100K+ record datasets with zero production data incidents.
                           </span>
                         </li>
                         <li className="flex gap-2 group/item">
                           <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
                           <span className="group-hover/item:text-purple-600 transition-colors">
-                            Conducted comprehensive manual testing including regression testing, UAT, and exploratory testing, 
-                            while utilizing API testing tools like SoapUI for automated API validation.
+                            Designed and maintained structured data validation frameworks for RESTful API responses and microservices
+                            outputs, parsing complex JSON/XML payloads and flagging anomalies — reducing data defect leakage by 40%.
                           </span>
                         </li>
                         <li className="flex gap-2 group/item">
                           <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
                           <span className="group-hover/item:text-purple-600 transition-colors">
-                            Balanced automated and manual testing approaches for GUI applications, enhancing overall testing 
-                            efficiency and coverage.
+                            Built and automated data-driven reporting pipelines using Java, Maven, and CI/CD tools (Jenkins, Git),
+                            cutting manual reporting effort by 60% and enabling near real-time quality dashboards for stakeholders.
                           </span>
                         </li>
                         <li className="flex gap-2 group/item">
                           <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
                           <span className="group-hover/item:text-purple-600 transition-colors">
-                            Proficiently wrote SQL queries for data validation and performed manual database testing, while 
-                            implementing automated data validation using POJO classes.
+                            Translated ambiguous business requirements into measurable test scenarios and acceptance criteria,
+                            serving as the analytical bridge between product owners and engineering teams across 4 Agile squads.
                           </span>
                         </li>
                         <li className="flex gap-2 group/item">
                           <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
                           <span className="group-hover/item:text-purple-600 transition-colors">
-                            Applied both manual and automated testing methodologies using tools like TestNG and Cucumber, 
-                            while contributing to CI/CD pipelines for automated test execution.
+                            Delivered weekly executive KPI summaries and trend analysis reports using data extracted via SQL and
+                            visualized in Excel, directly informing sprint prioritization and resource allocation decisions.
                           </span>
                         </li>
                       </ul>
                     </CardContent>
                   </Card>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Projects Section */}
-          <section id="projects" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Test Automation Projects</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">E-commerce Test Automation Framework</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">Selenium</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Java</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">TestNG</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Maven</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4">
-                      Developed a robust test automation framework for an e-commerce platform using Selenium WebDriver and Java.
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Implemented Page Object Model for better maintainability</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Integrated with Jenkins for CI/CD pipeline</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Added parallel test execution support</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">API Testing Framework</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">RestAssured</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Java</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">TestNG</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">JSON</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4">
-                      Created a comprehensive API testing framework for microservices architecture.
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Implemented data-driven testing approach</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Added support for SOAP and REST APIs</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Integrated with reporting tools for better visibility</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">Performance Testing Suite</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">JMeter</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Java</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">AWS</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Docker</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4">
-                      Developed a scalable performance testing suite for web applications.
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Created distributed load testing environment</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Implemented real-time monitoring and reporting</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Automated test data generation and cleanup</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">Mobile Testing Framework</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">Appium</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Java</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">TestNG</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Android</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4">
-                      Built a cross-platform mobile testing framework for native and hybrid apps.
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Supported both Android and iOS platforms</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Implemented gesture-based testing scenarios</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Added cloud device testing support</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </section>
-
-          {/* Test Metrics Section */}
-          <section id="metrics" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Testing Metrics & Achievements</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardContent className="pt-6">
-                    <div className="text-center space-y-2">
-                      <div className="text-4xl font-bold text-purple-600">95%</div>
-                      <p className="text-slate-600">Test Automation Coverage</p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardContent className="pt-6">
-                    <div className="text-center space-y-2">
-                      <div className="text-4xl font-bold text-purple-600">500+</div>
-                      <p className="text-slate-600">Automated Test Cases</p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardContent className="pt-6">
-                    <div className="text-center space-y-2">
-                      <div className="text-4xl font-bold text-purple-600">98%</div>
-                      <p className="text-slate-600">Test Pass Rate</p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardContent className="pt-6">
-                    <div className="text-center space-y-2">
-                      <div className="text-4xl font-bold text-purple-600">50%</div>
-                      <p className="text-slate-600">Time Saved in Testing</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Key Achievements</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="list-none space-y-3">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Reduced regression testing time by 60% through automation</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Improved test coverage from 70% to 95%</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Decreased bug leakage to production by 40%</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Implemented CI/CD pipeline reducing release time by 50%</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Testing Methodologies</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="list-none space-y-3">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Agile Testing & Scrum Master</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Behavior Driven Development (BDD)</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Test-Driven Development (TDD)</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Continuous Integration/Continuous Testing</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </section>
-
-          {/* Manual Testing Section */}
-          <section id="manual-testing" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Manual Testing Expertise</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Testing Methodologies</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="list-none space-y-3">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Exploratory Testing</span>
-                          <p className="text-sm text-slate-600">Uncovering unexpected issues through systematic exploration</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">User Acceptance Testing (UAT)</span>
-                          <p className="text-sm text-slate-600">Validating software against business requirements</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Regression Testing</span>
-                          <p className="text-sm text-slate-600">Ensuring new changes don&apos;t affect existing functionality</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Compatibility Testing</span>
-                          <p className="text-sm text-slate-600">Testing across different browsers, devices, and platforms</p>
-                        </div>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Test Documentation</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="list-none space-y-3">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Test Plans & Strategies</span>
-                          <p className="text-sm text-slate-600">Comprehensive test planning and execution strategies</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Test Cases & Scenarios</span>
-                          <p className="text-sm text-slate-600">Detailed test cases covering all requirements</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Bug Reports</span>
-                          <p className="text-sm text-slate-600">Clear and detailed bug documentation</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Test Summary Reports</span>
-                          <p className="text-sm text-slate-600">Comprehensive test execution reports</p>
-                        </div>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Testing Tools & Techniques</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="list-none space-y-3">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Jira & Xray</span>
-                          <p className="text-sm text-slate-600">Test case management and defect tracking</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Postman & SoapUI</span>
-                          <p className="text-sm text-slate-600">API testing and validation</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">SQL Queries</span>
-                          <p className="text-sm text-slate-600">Database testing and validation</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Browser DevTools</span>
-                          <p className="text-sm text-slate-600">Frontend debugging and testing</p>
-                        </div>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Quality Assurance Process</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="list-none space-y-3">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Requirement Analysis</span>
-                          <p className="text-sm text-slate-600">Thorough analysis of business requirements</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Test Environment Setup</span>
-                          <p className="text-sm text-slate-600">Configuring test environments and test data</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Defect Lifecycle Management</span>
-                          <p className="text-sm text-slate-600">Tracking and managing defects through resolution</p>
-                        </div>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <div>
-                          <span className="font-medium">Quality Metrics & Reporting</span>
-                          <p className="text-sm text-slate-600">Tracking and reporting quality metrics</p>
-                        </div>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
               </div>
             </div>
           </section>
@@ -764,23 +575,41 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
+                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-300 ring-2 ring-purple-200">
                   <CardHeader>
-                    <CardTitle>Bachelor of Engineering in Civil Engineering</CardTitle>
-                    <p className="text-purple-600 font-medium">Savitribai Phule Pune University</p>
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <CardTitle className="text-purple-700">MS in Business Analytics & Artificial Intelligence</CardTitle>
+                        <p className="text-purple-600 font-medium mt-1">University of Colorado Denver</p>
+                      </div>
+                      <Badge className="bg-purple-600 text-white">Upcoming</Badge>
+                    </div>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600">July 2017 - June 2021</p>
+                  <CardContent className="space-y-3">
+                    <p className="text-slate-600">Expected: 2025 – 2027</p>
+                    <p className="text-slate-600 text-sm">
+                      Focus areas: Machine Learning for Business, Advanced Analytics, AI Strategy, Data Visualization,
+                      Econometrics & Forecasting, Business Intelligence Systems
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <Badge className="bg-purple-100 text-purple-800">Machine Learning</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">AI Strategy</Badge>
+                      <Badge className="bg-purple-100 text-purple-800">Forecasting</Badge>
+                    </div>
                   </CardContent>
                 </Card>
 
                 <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
                   <CardHeader>
-                    <CardTitle>Higher Secondary Certificate (H.S.C.)</CardTitle>
-                    <p className="text-purple-600 font-medium">Maharashtra State Board</p>
+                    <CardTitle>Bachelor of Engineering in Civil Engineering</CardTitle>
+                    <p className="text-purple-600 font-medium">Savitribai Phule Pune University</p>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600">June 2016 - March 2017</p>
+                  <CardContent className="space-y-3">
+                    <p className="text-slate-600">July 2017 – June 2021</p>
+                    <p className="text-slate-600 text-sm">
+                      Strong foundation in quantitative reasoning, structural analysis, project management, and
+                      data-driven decision making — skills directly transferable to business analytics and operations research.
+                    </p>
                   </CardContent>
                 </Card>
               </div>
@@ -795,67 +624,79 @@ export default function Home() {
                 <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Certifications</h2>
               </div>
 
+              <p className="text-slate-500 text-sm italic">
+                Currently completing additional Business Analytics certifications — Google Data Analytics Professional,
+                Microsoft Power BI (PL-300), and Tableau Desktop Specialist.
+              </p>
+
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
-                  { 
-                    title: "AWS Certified Cloud Practitioner", 
-                    issuer: "AWS", 
+                  {
+                    title: "AWS Certified Cloud Practitioner",
+                    issuer: "Amazon Web Services",
                     year: "2023",
                     month: "December",
                     image: `${basePath}/certifications/AWS Certified Cloud Practitioner_page-0001.jpg`
                   },
-                  { 
-                    title: "MasterClass Software Testing with Jira & Agile", 
-                    issuer: "Udemy", 
+                  {
+                    title: "AWS Cloud Practitioner — Infosys",
+                    issuer: "Infosys (AWS)",
+                    year: "2023",
+                    month: "November",
+                    image: `${basePath}/certifications/AWS Cloud Practitioner - Infosys_page-0001.jpg`
+                  },
+                  {
+                    title: "MasterClass Software Testing with Jira & Agile",
+                    issuer: "Udemy",
                     year: "2023",
                     month: "November",
                     image: `${basePath}/certifications/MasterClass Software Testing with Jira & Agile.jpg`
                   },
-                  { 
-                    title: "Java SE8 Developer", 
-                    issuer: "Infosys", 
-                    year: "2022",
-                    month: "October",
-                    image: `${basePath}/certifications/Java SE8 Developer_page-0001.jpg`
-                  },
-                  { 
-                    title: "MySQL Associate", 
-                    issuer: "Infosys", 
+                  {
+                    title: "MySQL Associate",
+                    issuer: "Infosys",
                     year: "2022",
                     month: "September",
                     image: `${basePath}/certifications/MySQL Associate_page-0001.jpg`
                   },
-                  { 
-                    title: "JavaScript Developer", 
-                    issuer: "Infosys", 
+                  {
+                    title: "Java SE8 Developer",
+                    issuer: "Infosys",
+                    year: "2022",
+                    month: "October",
+                    image: `${basePath}/certifications/Java SE8 Developer_page-0001.jpg`
+                  },
+                  {
+                    title: "JavaScript Developer",
+                    issuer: "Infosys",
                     year: "2022",
                     month: "August",
                     image: `${basePath}/certifications/JavaScript Developer_page-0001.jpg`
                   },
-                  { 
-                    title: "Selenium Webdriver", 
-                    issuer: "Infosys", 
-                    year: "2022",
-                    month: "July",
-                    image: `${basePath}/certifications/Selenium Webdriver.jpeg`
-                  },
-                  { 
-                    title: "API Testing with Postman", 
-                    issuer: "Infosys", 
+                  {
+                    title: "API Testing with Postman",
+                    issuer: "Infosys",
                     year: "2022",
                     month: "June",
                     image: `${basePath}/certifications/API_Testing_With_Postman.jpeg`
                   },
-                  { 
-                    title: "Learn Test Management Using HP ALM", 
-                    issuer: "Infosys", 
+                  {
+                    title: "Selenium Webdriver",
+                    issuer: "Infosys",
+                    year: "2022",
+                    month: "July",
+                    image: `${basePath}/certifications/Selenium Webdriver.jpeg`
+                  },
+                  {
+                    title: "Learn Test Management Using HP ALM",
+                    issuer: "Infosys",
                     year: "2022",
                     month: "May",
                     image: `${basePath}/certifications/Learn Test Management Using HP ALM.jpeg`
                   },
-                  { 
-                    title: "Adobe Experience Manager", 
-                    issuer: "Infosys", 
+                  {
+                    title: "Adobe Experience Manager",
+                    issuer: "Infosys",
                     year: "2022",
                     month: "April",
                     image: `${basePath}/certifications/Adobe Experience Manager_page-0001.jpg`
@@ -887,11 +728,37 @@ export default function Home() {
                           <p className="text-purple-600 font-medium">{cert.issuer}</p>
                           <Badge className="bg-purple-100 text-purple-800">{cert.month} {cert.year}</Badge>
                         </div>
-                        <p className="text-sm text-slate-500">Issued by {cert.issuer}</p>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
+              </div>
+
+              {/* Upcoming certifications */}
+              <div className="mt-8">
+                <h3 className="text-xl font-semibold text-slate-700 mb-4">In Progress / Planned</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    { title: "Google Data Analytics Professional Certificate", issuer: "Google / Coursera", status: "In Progress" },
+                    { title: "Microsoft Power BI Data Analyst (PL-300)", issuer: "Microsoft", status: "Planned" },
+                    { title: "Tableau Desktop Specialist", issuer: "Salesforce / Tableau", status: "Planned" },
+                    { title: "IBM Data Science Professional Certificate", issuer: "IBM / Coursera", status: "In Progress" },
+                    { title: "AWS Certified Data Analytics – Specialty", issuer: "Amazon Web Services", status: "Planned" },
+                    { title: "Databricks Lakehouse Fundamentals", issuer: "Databricks", status: "Planned" },
+                  ].map((cert, index) => (
+                    <Card key={index} className="border-dashed border-purple-300 bg-purple-50/50">
+                      <CardContent className="pt-4 pb-4">
+                        <div className="flex flex-col gap-2">
+                          <p className="font-medium text-slate-700 text-sm">{cert.title}</p>
+                          <p className="text-purple-600 text-xs">{cert.issuer}</p>
+                          <Badge className={`w-fit text-xs ${cert.status === 'In Progress' ? 'bg-yellow-100 text-yellow-800' : 'bg-slate-100 text-slate-600'}`}>
+                            {cert.status}
+                          </Badge>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -907,8 +774,8 @@ export default function Home() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-6">
                   <p className="text-lg text-slate-600">
-                    Feel free to reach out to me for any opportunities or inquiries. I&apos;m always open to discussing new
-                    projects, creative ideas, or opportunities to be part of your vision.
+                    I&apos;m actively exploring opportunities in Business Analytics, Data Analytics, and Business Intelligence —
+                    as well as graduate program collaborations and research partnerships. Let&apos;s connect!
                   </p>
 
                   <div className="space-y-4">
@@ -970,9 +837,7 @@ export default function Home() {
                     <form className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <label htmlFor="name" className="text-sm font-medium">
-                            Name
-                          </label>
+                          <label htmlFor="name" className="text-sm font-medium">Name</label>
                           <input
                             id="name"
                             type="text"
@@ -981,9 +846,7 @@ export default function Home() {
                           />
                         </div>
                         <div className="space-y-2">
-                          <label htmlFor="email" className="text-sm font-medium">
-                            Email
-                          </label>
+                          <label htmlFor="email" className="text-sm font-medium">Email</label>
                           <input
                             id="email"
                             type="email"
@@ -993,9 +856,7 @@ export default function Home() {
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <label htmlFor="subject" className="text-sm font-medium">
-                          Subject
-                        </label>
+                        <label htmlFor="subject" className="text-sm font-medium">Subject</label>
                         <input
                           id="subject"
                           type="text"
@@ -1004,9 +865,7 @@ export default function Home() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label htmlFor="message" className="text-sm font-medium">
-                          Message
-                        </label>
+                        <label htmlFor="message" className="text-sm font-medium">Message</label>
                         <textarea
                           id="message"
                           rows={4}
@@ -1029,7 +888,7 @@ export default function Home() {
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <div className="text-center md:text-left">
                 <p className="font-semibold text-lg bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Sumedha Parande</p>
-                <p className="text-slate-600">Software Quality Engineer</p>
+                <p className="text-slate-600">Business Analytics & Data Intelligence Professional</p>
               </div>
 
               <div className="flex gap-4">
