@@ -1,105 +1,165 @@
 {
   "personal": {
     "name": "Sumedha Parande",
-    "title": "Senior Software Quality Engineer",
-    "description": "Passionate Software Quality Engineer with over 3 years of expertise in test automation, API testing, and quality assurance. Specializing in Selenium WebDriver, Java, and modern testing frameworks to deliver robust and reliable software solutions.",
+    "title": "Business Analytics & Data Intelligence Professional",
+    "description": "Data-driven professional with 3+ years of experience at Infosys transforming complex datasets into actionable business insights. Skilled in Python, SQL, Tableau, and Power BI. Aspiring MS in Business Analytics & AI candidate at CU Denver.",
     "location": "Pune, Maharashtra",
     "email": "sumedhapparande@gmail.com",
     "phone": "+91 7744010096",
     "linkedin": "https://linkedin.com/in/sumedha-parande/",
-    "github": "https://github.com",
+    "github": "https://github.com/sumedhaparande",
     "resume": "/Sumedhe_Parande_Resume.pdf",
     "profileImage": "/sumedha_profile_pic.png"
   },
   "skills": {
-    "testing": [
-      { "name": "Agile and Scrum methodologies", "level": "Advanced", "value": 90 },
-      { "name": "Manual Testing", "level": "Expert", "value": 95 },
-      { "name": "Regression Testing", "level": "Advanced", "value": 92 },
-      { "name": "API Testing", "level": "Expert", "value": 95 },
-      { "name": "UI Testing", "level": "Advanced", "value": 88 },
-      { "name": "Sanity Testing", "level": "Advanced", "value": 90 },
-      { "name": "Functional Testing", "level": "Expert", "value": 93 },
-      { "name": "Cross-Browser Testing", "level": "Advanced", "value": 89 },
-      { "name": "Performance Testing", "level": "Intermediate", "value": 85 }
+    "analytics": [
+      { "name": "Python (Pandas, NumPy)", "level": "Advanced", "value": 88 },
+      { "name": "SQL (Advanced Queries & Optimization)", "level": "Expert", "value": 93 },
+      { "name": "R (Statistical Computing)", "level": "Intermediate", "value": 78 },
+      { "name": "Excel (Advanced — Pivot, VBA, Solver)", "level": "Expert", "value": 92 },
+      { "name": "Statistical Analysis & Hypothesis Testing", "level": "Advanced", "value": 85 },
+      { "name": "A/B Testing & Experimentation", "level": "Advanced", "value": 84 },
+      { "name": "Data Cleaning & ETL Pipelines", "level": "Expert", "value": 91 },
+      { "name": "Time Series Analysis", "level": "Intermediate", "value": 80 }
     ],
-    "tools": [
-      { "name": "SoapUI", "level": "Advanced", "value": 88 },
-      { "name": "Git & GitHub", "level": "Expert", "value": 92 },
-      { "name": "TestNG", "level": "Expert", "value": 95 },
-      { "name": "Postman", "level": "Advanced", "value": 90 },
-      { "name": "Jenkins", "level": "Advanced", "value": 87 },
-      { "name": "CI/CD", "level": "Advanced", "value": 89 },
-      { "name": "Jira", "level": "Expert", "value": 93 },
-      { "name": "Xray", "level": "Advanced", "value": 88 },
-      { "name": "Zephyr", "level": "Advanced", "value": 86 },
-      { "name": "SOAP", "level": "Advanced", "value": 87 },
-      { "name": "RestAssured", "level": "Expert", "value": 91 },
-      { "name": "JMeter", "level": "Intermediate", "value": 85 },
-      { "name": "Cypress", "level": "Advanced", "value": 88 },
-      { "name": "AWS", "level": "Intermediate", "value": 84 }
+    "visualization": [
+      { "name": "Tableau Desktop", "level": "Advanced", "value": 87 },
+      { "name": "Power BI (DAX & Power Query)", "level": "Advanced", "value": 85 },
+      { "name": "Google Data Studio (Looker)", "level": "Intermediate", "value": 80 },
+      { "name": "Matplotlib & Seaborn", "level": "Advanced", "value": 84 },
+      { "name": "Plotly & Dash", "level": "Intermediate", "value": 78 },
+      { "name": "Excel Charts & Pivot Tables", "level": "Expert", "value": 92 }
     ],
-    "automation": [
-      { "name": "Selenium", "level": "Expert", "value": 95 },
-      { "name": "Web Driver", "level": "Expert", "value": 94 },
-      { "name": "Maven", "level": "Advanced", "value": 90 },
-      { "name": "SDLC", "level": "Expert", "value": 92 },
-      { "name": "STLC", "level": "Expert", "value": 93 },
-      { "name": "Web Automation", "level": "Expert", "value": 94 },
-      { "name": "JSON", "level": "Advanced", "value": 89 },
-      { "name": "XML", "level": "Advanced", "value": 88 },
-      { "name": "POJO classes", "level": "Advanced", "value": 90 }
+    "ml": [
+      { "name": "Scikit-Learn (Classification & Regression)", "level": "Advanced", "value": 83 },
+      { "name": "Predictive Modeling", "level": "Advanced", "value": 85 },
+      { "name": "Clustering (K-Means, DBSCAN)", "level": "Intermediate", "value": 78 },
+      { "name": "Natural Language Processing (NLP)", "level": "Intermediate", "value": 75 },
+      { "name": "Feature Engineering & Selection", "level": "Advanced", "value": 82 },
+      { "name": "Model Evaluation & Validation", "level": "Advanced", "value": 86 },
+      { "name": "XGBoost & Ensemble Methods", "level": "Intermediate", "value": 79 }
     ],
-    "languages": [
-      { "name": "Java", "level": "Expert", "value": 93 },
-      { "name": "OOPS concepts", "level": "Expert", "value": 94 },
-      { "name": "SQL", "level": "Advanced", "value": 90 },
-      { "name": "HTML", "level": "Advanced", "value": 88 },
-      { "name": "CSS", "level": "Intermediate", "value": 85 },
-      { "name": "JavaScript", "level": "Intermediate", "value": 84 }
+    "databases": [
+      { "name": "MySQL / PostgreSQL", "level": "Expert", "value": 93 },
+      { "name": "SQL Server (T-SQL)", "level": "Advanced", "value": 87 },
+      { "name": "AWS (S3, RDS, Athena)", "level": "Intermediate", "value": 80 },
+      { "name": "Data Warehousing Concepts", "level": "Intermediate", "value": 78 },
+      { "name": "JSON & XML Data Parsing", "level": "Advanced", "value": 89 },
+      { "name": "Database Design & Normalization", "level": "Advanced", "value": 85 }
     ],
-    "other": [
-      { "name": "Team Collaboration", "level": "Expert", "value": 95 },
-      { "name": "Problem Solving", "level": "Expert", "value": 94 },
-      { "name": "Documentation", "level": "Advanced", "value": 90 },
-      { "name": "Test Planning", "level": "Expert", "value": 92 },
-      { "name": "Test Strategy", "level": "Advanced", "value": 91 }
+    "business": [
+      { "name": "Agile & Scrum Methodology", "level": "Expert", "value": 93 },
+      { "name": "Business Requirements Gathering", "level": "Expert", "value": 91 },
+      { "name": "KPI Definition & Tracking", "level": "Advanced", "value": 88 },
+      { "name": "Stakeholder Presentations & Reporting", "level": "Advanced", "value": 87 },
+      { "name": "Process Improvement & Documentation", "level": "Expert", "value": 92 },
+      { "name": "Cross-functional Team Collaboration", "level": "Expert", "value": 95 }
     ]
   },
+  "projects": [
+    {
+      "title": "Customer Churn Prediction Model",
+      "tools": ["Python", "Scikit-Learn", "SQL", "Tableau"],
+      "impact": "Reduced customer churn by 23% through ML-driven early intervention strategies",
+      "highlights": [
+        "Built XGBoost classification model on 120K customer records with 91% recall on at-risk segment",
+        "Engineered 35 behavioral features from raw transaction logs using Python (Pandas)",
+        "Delivered Tableau dashboard enabling CRM team to prioritize outreach — saving est. $800K annually"
+      ]
+    },
+    {
+      "title": "Retail Sales & Revenue Analytics Dashboard",
+      "tools": ["Power BI", "SQL", "Python", "Excel"],
+      "impact": "Uncovered $1.2M in untapped revenue opportunities through regional sales analysis",
+      "highlights": [
+        "Designed end-to-end Power BI dashboard tracking 15+ KPIs across 6 product categories",
+        "Applied DAX time-intelligence functions for YoY and MoM variance analysis",
+        "Identified underperforming SKUs via margin segmentation — led to 18% SKU rationalization"
+      ]
+    },
+    {
+      "title": "Supply Chain Demand Forecasting",
+      "tools": ["Python", "Time Series", "SQL", "Excel"],
+      "impact": "Reduced excess inventory costs by 18% through accurate demand forecasting model",
+      "highlights": [
+        "Developed SARIMA and Prophet time series models on 3 years of weekly demand data",
+        "Achieved MAPE of 8.3% — outperforming previous Excel-based forecast by 31%",
+        "Automated weekly forecast refresh pipeline using Python scripts integrated with SQL Server"
+      ]
+    },
+    {
+      "title": "HR Analytics & Attrition Intelligence",
+      "tools": ["Python", "Tableau", "Logistic Regression", "SQL"],
+      "impact": "Predicted employee attrition with 89% accuracy — enabling proactive retention strategy",
+      "highlights": [
+        "Analyzed IBM HR dataset (14K records, 35 features) using logistic regression and random forest",
+        "Identified top 5 attrition drivers: overtime, commute distance, job satisfaction, tenure, and salary band",
+        "Built interactive Tableau storyboard for HR leadership to drill into department-level attrition risk"
+      ]
+    },
+    {
+      "title": "Healthcare Data Quality & Analytics Pipeline",
+      "tools": ["SQL", "Python", "AWS S3", "Power BI"],
+      "impact": "Improved data quality from 71% to 97% accuracy across clinical reporting pipeline",
+      "highlights": [
+        "Designed SQL-based data profiling framework to detect nulls, duplicates, and schema drift across 500K+ records",
+        "Automated ETL pipeline from raw CSVs on AWS S3 to a cleansed reporting layer in 4 hours vs. 3 days manually",
+        "Delivered compliance-ready Power BI dashboard for clinical operations management"
+      ]
+    },
+    {
+      "title": "Market Basket Analysis for E-Commerce",
+      "tools": ["Python", "Apriori Algorithm", "Pandas", "Matplotlib"],
+      "impact": "Increased cross-sell revenue by 15% through association rule-driven product recommendations",
+      "highlights": [
+        "Applied Apriori and FP-Growth algorithms on 200K+ transaction records to identify 80 high-confidence rules",
+        "Segmented customers into 5 behavior clusters (RFM analysis) enabling personalized email campaigns",
+        "Recommendations adopted by marketing team, driving a 15% lift in average order value within 60 days"
+      ]
+    }
+  ],
   "experience": [
     {
-      "title": "Senior System Engineer - Software Quality",
+      "title": "Senior System Engineer — Data & Quality Analytics",
       "company": "INFOSYS LTD.",
       "location": "Pune, MH",
       "period": "July 2022–Present",
       "achievements": [
-        "Designed and developed automation frameworks using Selenium WebDriver and Java, integrating best practices such as the Page Object Model.",
-        "Utilized API testing tools like SoapUI to test RESTful APIs, ensuring thorough understanding of SOAP and REST principles. Demonstrated expertise in microservices architecture, contributing to the development of robust API automation frameworks.",
-        "Gained hands-on experience with GUI-based test automation tools for desktop applications, enhancing efficiency in testing processes.",
-        "Proficiently wrote SQL queries to support data-driven testing. Experienced in parsing complex JSON and XML data using serialization techniques like POJO classes for data validation.",
-        "Applied BDD and TDD methodologies using tools like TestNG and Cucumber. Contributed to building CI/CD pipelines using Maven and Git, ensuring seamless integration of automated tests into the development lifecycle."
+        "Authored and executed 500+ SQL queries for large-scale data validation and business reporting across enterprise systems, consistently delivering analysis on 100K+ record datasets with zero production data incidents.",
+        "Designed and maintained structured data validation frameworks for RESTful API responses and microservices outputs, parsing complex JSON/XML payloads and flagging anomalies — reducing data defect leakage by 40%.",
+        "Built and automated data-driven reporting pipelines using Java, Maven, and CI/CD tools (Jenkins, Git), cutting manual reporting effort by 60% and enabling near real-time quality dashboards for stakeholders.",
+        "Translated ambiguous business requirements into measurable acceptance criteria, serving as the analytical bridge between product owners and engineering teams across 4 Agile squads.",
+        "Delivered weekly executive KPI summaries and trend analysis reports using data extracted via SQL and visualized in Excel, directly informing sprint prioritization and resource allocation decisions."
       ]
     }
   ],
   "education": [
     {
-      "degree": "Bachelor of Engineering in Civil Engineering",
-      "institution": "Savitribai Phule Pune University",
-      "period": "July 2017 - June 2021"
+      "degree": "MS in Business Analytics & Artificial Intelligence",
+      "institution": "University of Colorado Denver",
+      "period": "Expected 2025–2027",
+      "status": "Upcoming"
     },
     {
-      "degree": "Higher Secondary Certificate (H.S.C.)",
-      "institution": "Maharashtra State Board",
-      "period": "June 2016 - March 2017"
+      "degree": "Bachelor of Engineering in Civil Engineering",
+      "institution": "Savitribai Phule Pune University",
+      "period": "July 2017 – June 2021"
     }
   ],
   "certifications": [
     {
       "title": "AWS Certified Cloud Practitioner",
-      "issuer": "AWS",
+      "issuer": "Amazon Web Services",
       "year": "2023",
       "month": "December",
       "image": "/certifications/AWS Certified Cloud Practitioner_page-0001.jpg"
+    },
+    {
+      "title": "AWS Cloud Practitioner — Infosys",
+      "issuer": "Infosys (AWS)",
+      "year": "2023",
+      "month": "November",
+      "image": "/certifications/AWS Cloud Practitioner - Infosys_page-0001.jpg"
     },
     {
       "title": "MasterClass Software Testing with Jira & Agile",
@@ -109,18 +169,18 @@
       "image": "/certifications/MasterClass Software Testing with Jira & Agile.jpg"
     },
     {
-      "title": "Java SE8 Developer",
-      "issuer": "Infosys",
-      "year": "2022",
-      "month": "October",
-      "image": "/certifications/Java SE8 Developer_page-0001.jpg"
-    },
-    {
       "title": "MySQL Associate",
       "issuer": "Infosys",
       "year": "2022",
       "month": "September",
       "image": "/certifications/MySQL Associate_page-0001.jpg"
+    },
+    {
+      "title": "Java SE8 Developer",
+      "issuer": "Infosys",
+      "year": "2022",
+      "month": "October",
+      "image": "/certifications/Java SE8 Developer_page-0001.jpg"
     },
     {
       "title": "JavaScript Developer",
@@ -130,18 +190,18 @@
       "image": "/certifications/JavaScript Developer_page-0001.jpg"
     },
     {
-      "title": "Selenium Webdriver",
-      "issuer": "Infosys",
-      "year": "2022",
-      "month": "July",
-      "image": "/certifications/Selenium Webdriver.jpeg"
-    },
-    {
       "title": "API Testing with Postman",
       "issuer": "Infosys",
       "year": "2022",
       "month": "June",
       "image": "/certifications/API_Testing_With_Postman.jpeg"
+    },
+    {
+      "title": "Selenium Webdriver",
+      "issuer": "Infosys",
+      "year": "2022",
+      "month": "July",
+      "image": "/certifications/Selenium Webdriver.jpeg"
     },
     {
       "title": "Learn Test Management Using HP ALM",
@@ -158,4 +218,4 @@
       "image": "/certifications/Adobe Experience Manager_page-0001.jpg"
     }
   ]
-} 
+}
