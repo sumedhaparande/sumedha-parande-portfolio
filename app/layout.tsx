@@ -6,8 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "Sumedha Parande - Software Quality Engineer",
-  description: "Portfolio website of Sumedha Parande, a Software Quality Engineer specializing in test automation and quality assurance.",
+  title: "Sumedha Parande - Business Analytics & AI Professional",
+  description: "Portfolio of Sumedha Parande — Business Analytics & Data Intelligence professional with expertise in Python, SQL, Tableau, Power BI, and Machine Learning. MS in Business Analytics & AI candidate at CU Denver.",
 }
 
 export default function RootLayout({

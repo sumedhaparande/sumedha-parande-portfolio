@@ -2,85 +2,101 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Mail, Linkedin, MapPin, Phone, Download, Github, ExternalLink, CheckCircle2, ArrowRight, BarChart2, Brain, Database, TrendingUp } from "lucide-react"
-import { Progress } from "@/components/ui/progress"
 import { Suspense } from "react"
 import Loading from "./components/loading"
 import ProfileImage from "./components/profile-image"
+import ThemeToggle from "./components/theme-toggle"
+import SkillsTabs from "./components/skills-tabs"
 
 const basePath = process.env.NODE_ENV === 'production' ? '/sumedha-parande-portfolio' : ''
+const resumePath = `${basePath}/Sumedha_Parande_Resume_Generic.pdf`
 
 export default function Home() {
   return (
     <Suspense fallback={<Loading />}>
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 transition-colors duration-300">
+
         {/* Navigation */}
-        <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-sm">
+        <header className="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="flex h-16 items-center justify-between">
-              <div className="font-semibold text-xl bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent hover:scale-105 transition-transform">Sumedha Parande</div>
+              <div className="font-bold text-xl bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+                Sumedha Parande
+              </div>
               <nav className="hidden md:flex gap-6">
                 {["About", "Skills", "Projects", "Experience", "Education", "Certifications", "Contact"].map((item) => (
                   <a
                     key={item}
                     href={`#${item.toLowerCase()}`}
-                    className="text-sm font-medium hover:text-purple-600 transition-colors relative group"
+                    className="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors relative group"
                   >
                     {item}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-600 transition-all group-hover:w-full"></span>
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-600 transition-all group-hover:w-full rounded-full"></span>
                   </a>
                 ))}
               </nav>
-              <Button variant="outline" size="sm" className="hidden md:flex border-purple-600 text-purple-600 hover:bg-purple-50 transition-all hover:scale-105 group">
-                <Download className="mr-2 h-4 w-4" />
-                <a href={`${basePath}/Sumedhe_Parande_Resume.pdf`} target="_blank" rel="noopener noreferrer" className="flex items-center">
-                  Resume
-                </a>
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <Button variant="outline" size="sm" className="hidden md:flex border-purple-600 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 dark:border-purple-500 dark:text-purple-400 transition-all hover:scale-105 group">
+                  <Download className="mr-2 h-4 w-4" />
+                  <a href={resumePath} target="_blank" rel="noopener noreferrer">
+                    Resume
+                  </a>
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </div>
             </div>
           </div>
         </header>
 
-        <main className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-8 space-y-20">
-          {/* Hero Section */}
-          <section id="hero" className="py-12 md:py-24">
+        <main className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-8 space-y-24">
+
+          {/* Hero */}
+          <section id="hero" className="py-16 md:py-24">
             <div className="flex flex-col md:flex-row items-center justify-between gap-16 max-w-7xl mx-auto">
-              <div className="relative w-64 h-64 md:w-80 md:h-80 group">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 animate-pulse blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
+              <div className="relative w-56 h-56 md:w-72 md:h-72 flex-shrink-0 group">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 animate-pulse blur-xl opacity-40 group-hover:opacity-70 transition-opacity"></div>
                 <ProfileImage />
               </div>
-              <div className="text-center md:text-left space-y-6 flex-1">
-                <h1 className="text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent animate-fade-in">
-                  Sumedha Parande
-                </h1>
-                <h2 className="text-2xl md:text-3xl font-medium text-purple-600 animate-fade-in-delay-1">
-                  Business Analytics & Data Intelligence Professional
-                </h2>
-                <p className="text-lg text-slate-600 animate-fade-in-delay-2">
-                  Data-driven professional with 3+ years of experience at Infosys transforming complex datasets into
-                  actionable business insights. Skilled in Python, SQL, Tableau, and Power BI with a proven track record
-                  of delivering analytics solutions that reduce costs, improve efficiency, and drive strategic decisions.
-                  Aspiring MS in Business Analytics & AI candidate passionate about the intersection of data science and business strategy.
-                </p>
-                <div className="flex flex-wrap gap-3 justify-center md:justify-start animate-fade-in-delay-3">
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Python & SQL</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Tableau & Power BI</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Predictive Analytics</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Machine Learning</Badge>
-                  <Badge className="px-3 py-1 bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">Business Intelligence</Badge>
+              <div className="text-center md:text-left space-y-5 flex-1">
+                <div className="space-y-2">
+                  <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent animate-fade-in">
+                    Sumedha Parande
+                  </h1>
+                  <h2 className="text-xl md:text-2xl font-semibold text-slate-700 dark:text-slate-200 animate-fade-in-delay-1">
+                    Business Analytics & Data Intelligence Professional
+                  </h2>
+                  <p className="text-sm font-medium text-purple-600 dark:text-purple-400 flex items-center gap-1.5 justify-center md:justify-start animate-fade-in-delay-1">
+                    <MapPin className="h-4 w-4" />
+                    Denver, Colorado, United States
+                  </p>
                 </div>
-                <div className="flex flex-wrap gap-4 justify-center md:justify-start pt-4 animate-fade-in-delay-4">
-                  <Button className="bg-purple-600 hover:bg-purple-700 text-white transition-all hover:scale-105 group">
-                    <Mail className="mr-2 h-4 w-4" />
-                    Contact Me
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed animate-fade-in-delay-2 max-w-2xl">
+                  Data-driven professional with 3+ years at Infosys transforming complex datasets into actionable business
+                  insights. Skilled in Python, SQL, Tableau, and Power BI — with a track record of cutting costs, improving
+                  operational efficiency, and enabling strategic decisions through analytics. Currently pursuing an MS in
+                  Business Analytics & AI at the University of Colorado Denver.
+                </p>
+                <div className="flex flex-wrap gap-2 justify-center md:justify-start animate-fade-in-delay-3">
+                  {["Python & SQL", "Tableau & Power BI", "Predictive Analytics", "Machine Learning", "Business Intelligence"].map(tag => (
+                    <Badge key={tag} className="px-3 py-1 bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 border-0 font-medium">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2 animate-fade-in-delay-4">
+                  <Button asChild className="bg-purple-600 hover:bg-purple-700 text-white transition-all hover:scale-105 shadow-md shadow-purple-200 dark:shadow-purple-900/30 group">
+                    <a href="#contact">
+                      <Mail className="mr-2 h-4 w-4" />
+                      Contact Me
+                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </a>
                   </Button>
-                  <Button variant="outline" className="border-purple-600 text-purple-600 hover:bg-purple-50 transition-all hover:scale-105 group">
+                  <Button variant="outline" className="border-purple-600 text-purple-600 hover:bg-purple-50 dark:border-purple-500 dark:text-purple-400 dark:hover:bg-purple-900/20 transition-all hover:scale-105 group">
                     <Download className="mr-2 h-4 w-4" />
-                    <a href={`${basePath}/Sumedhe_Parande_Resume.pdf`} target="_blank" rel="noopener noreferrer" className="flex items-center">
-                      Download CV
+                    <a href={resumePath} target="_blank" rel="noopener noreferrer" className="flex items-center">
+                      Download Resume
                     </a>
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
@@ -89,671 +105,59 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Impact Metrics */}
-          <section className="scroll-mt-20">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          {/* Impact metrics */}
+          <section>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto">
               {[
-                { icon: <TrendingUp className="h-8 w-8 text-purple-600" />, value: "3+", label: "Years of Data Experience" },
-                { icon: <BarChart2 className="h-8 w-8 text-purple-600" />, value: "10+", label: "Analytics Projects" },
-                { icon: <Database className="h-8 w-8 text-purple-600" />, value: "1M+", label: "Data Records Analyzed" },
-                { icon: <Brain className="h-8 w-8 text-purple-600" />, value: "8+", label: "Certifications" },
-              ].map((stat, index) => (
-                <Card key={index} className="shadow-md hover:shadow-lg transition-shadow border-purple-100 text-center">
-                  <CardContent className="pt-6 space-y-2">
+                { icon: <TrendingUp className="h-7 w-7 text-purple-600 dark:text-purple-400" />, value: "3+", label: "Years of Data Experience" },
+                { icon: <BarChart2 className="h-7 w-7 text-purple-600 dark:text-purple-400" />, value: "10+", label: "Analytics Projects" },
+                { icon: <Database className="h-7 w-7 text-purple-600 dark:text-purple-400" />, value: "1M+", label: "Data Records Analyzed" },
+                { icon: <Brain className="h-7 w-7 text-purple-600 dark:text-purple-400" />, value: "8+", label: "Certifications" },
+              ].map((stat, i) => (
+                <Card key={i} className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-all text-center">
+                  <CardContent className="pt-6 pb-5 space-y-2">
                     <div className="flex justify-center">{stat.icon}</div>
-                    <div className="text-4xl font-bold text-purple-600">{stat.value}</div>
-                    <p className="text-slate-600 text-sm">{stat.label}</p>
+                    <div className="text-4xl font-extrabold text-purple-600 dark:text-purple-400">{stat.value}</div>
+                    <p className="text-slate-500 dark:text-slate-400 text-sm">{stat.label}</p>
                   </CardContent>
                 </Card>
               ))}
             </div>
           </section>
 
-          {/* About Section */}
+          {/* About */}
           <section id="about" className="scroll-mt-20">
             <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">About Me</h2>
-              </div>
-              <p className="text-lg text-slate-600">
-                I believe the right question, paired with the right data, can change everything. With a foundation in
-                engineering and 3+ years at Infosys working across data validation, SQL-based reporting, and enterprise
-                system analytics, I&apos;ve developed a sharp intuition for where data pipelines break and where business
-                decisions can be sharpened. My work sits at the crossroads of technical rigor and strategic storytelling —
-                turning raw, noisy datasets into insights that stakeholders can act on.
-              </p>
-              <p className="text-lg text-slate-600">
-                I&apos;m now channeling that experience into a focused pivot toward Business Analytics & AI, applying to the
-                MS in Business Analytics & Artificial Intelligence program at the University of Colorado Denver. I&apos;m
-                particularly drawn to how machine learning models can operationalize business strategy — not just predict
-                outcomes, but drive them.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-                <Card className="hover:shadow-lg transition-shadow border-purple-100">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-4">
-                      <div className="bg-purple-100 p-3 rounded-full">
-                        <MapPin className="h-6 w-6 text-purple-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-medium text-sm text-slate-500">Location</h3>
-                        <p className="font-medium">Pune, Maharashtra</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="hover:shadow-lg transition-shadow border-purple-100">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-4">
-                      <div className="bg-purple-100 p-3 rounded-full">
-                        <Mail className="h-6 w-6 text-purple-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-medium text-sm text-slate-500">Email</h3>
-                        <p className="font-medium">sumedhapparande@gmail.com</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="hover:shadow-lg transition-shadow border-purple-100">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-4">
-                      <div className="bg-purple-100 p-3 rounded-full">
-                        <Phone className="h-6 w-6 text-purple-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-medium text-sm text-slate-500">Phone</h3>
-                        <p className="font-medium">+91 7744010096</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </section>
-
-          {/* Skills Section */}
-          <section id="skills" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Technical Skills</h2>
-              </div>
-
-              <Tabs defaultValue="analytics" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 bg-purple-50">
-                  <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Data Analysis</TabsTrigger>
-                  <TabsTrigger value="visualization" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Visualization</TabsTrigger>
-                  <TabsTrigger value="ml" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">ML & AI</TabsTrigger>
-                  <TabsTrigger value="databases" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Databases</TabsTrigger>
-                  <TabsTrigger value="business" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">Business</TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="analytics" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[
-                      { name: "Python (Pandas, NumPy)", level: "Advanced", value: 88 },
-                      { name: "SQL (Advanced Queries & Optimization)", level: "Expert", value: 93 },
-                      { name: "R (Statistical Computing)", level: "Intermediate", value: 78 },
-                      { name: "Excel (Advanced — Pivot, VBA, Solver)", level: "Expert", value: 92 },
-                      { name: "Statistical Analysis & Hypothesis Testing", level: "Advanced", value: 85 },
-                      { name: "A/B Testing & Experimentation", level: "Advanced", value: 84 },
-                      { name: "Data Cleaning & ETL Pipelines", level: "Expert", value: 91 },
-                      { name: "Time Series Analysis", level: "Intermediate", value: 80 },
-                    ].map((skill, index) => (
-                      <div key={index} className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium">{skill.name}</span>
-                          <span className="text-sm text-purple-600 font-medium">{skill.level}</span>
-                        </div>
-                        <Progress value={skill.value} className="h-2 bg-purple-100" />
-                      </div>
-                    ))}
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="visualization" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[
-                      { name: "Tableau Desktop", level: "Advanced", value: 87 },
-                      { name: "Power BI (DAX & Power Query)", level: "Advanced", value: 85 },
-                      { name: "Google Data Studio (Looker)", level: "Intermediate", value: 80 },
-                      { name: "Matplotlib & Seaborn", level: "Advanced", value: 84 },
-                      { name: "Plotly & Dash (Interactive Dashboards)", level: "Intermediate", value: 78 },
-                      { name: "Excel Charts & Pivot Tables", level: "Expert", value: 92 },
-                    ].map((skill, index) => (
-                      <div key={index} className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium">{skill.name}</span>
-                          <span className="text-sm text-purple-600 font-medium">{skill.level}</span>
-                        </div>
-                        <Progress value={skill.value} className="h-2 bg-purple-100" />
-                      </div>
-                    ))}
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="ml" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[
-                      { name: "Scikit-Learn (Classification & Regression)", level: "Advanced", value: 83 },
-                      { name: "Predictive Modeling", level: "Advanced", value: 85 },
-                      { name: "Clustering (K-Means, DBSCAN)", level: "Intermediate", value: 78 },
-                      { name: "Natural Language Processing (NLP)", level: "Intermediate", value: 75 },
-                      { name: "Feature Engineering & Selection", level: "Advanced", value: 82 },
-                      { name: "Model Evaluation & Validation", level: "Advanced", value: 86 },
-                      { name: "XGBoost & Ensemble Methods", level: "Intermediate", value: 79 },
-                    ].map((skill, index) => (
-                      <div key={index} className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium">{skill.name}</span>
-                          <span className="text-sm text-purple-600 font-medium">{skill.level}</span>
-                        </div>
-                        <Progress value={skill.value} className="h-2 bg-purple-100" />
-                      </div>
-                    ))}
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="databases" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[
-                      { name: "MySQL / PostgreSQL", level: "Expert", value: 93 },
-                      { name: "SQL Server (T-SQL)", level: "Advanced", value: 87 },
-                      { name: "AWS (S3, RDS, Athena)", level: "Intermediate", value: 80 },
-                      { name: "Data Warehousing Concepts", level: "Intermediate", value: 78 },
-                      { name: "JSON & XML Data Parsing", level: "Advanced", value: 89 },
-                      { name: "Database Design & Normalization", level: "Advanced", value: 85 },
-                    ].map((skill, index) => (
-                      <div key={index} className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium">{skill.name}</span>
-                          <span className="text-sm text-purple-600 font-medium">{skill.level}</span>
-                        </div>
-                        <Progress value={skill.value} className="h-2 bg-purple-100" />
-                      </div>
-                    ))}
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="business" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[
-                      { name: "Agile & Scrum Methodology", level: "Expert", value: 93 },
-                      { name: "Business Requirements Gathering", level: "Expert", value: 91 },
-                      { name: "KPI Definition & Tracking", level: "Advanced", value: 88 },
-                      { name: "Stakeholder Presentations & Reporting", level: "Advanced", value: 87 },
-                      { name: "Process Improvement & Documentation", level: "Expert", value: 92 },
-                      { name: "Cross-functional Team Collaboration", level: "Expert", value: 95 },
-                    ].map((skill, index) => (
-                      <div key={index} className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium">{skill.name}</span>
-                          <span className="text-sm text-purple-600 font-medium">{skill.level}</span>
-                        </div>
-                        <Progress value={skill.value} className="h-2 bg-purple-100" />
-                      </div>
-                    ))}
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </div>
-          </section>
-
-          {/* Projects Section */}
-          <section id="projects" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Analytics Projects</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">Customer Churn Prediction Model</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Scikit-Learn</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Tableau</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
-                      Reduced customer churn by 23% through ML-driven early intervention strategies
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Built XGBoost classification model on 120K customer records with 91% recall on at-risk segment</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Engineered 35 behavioral features from raw transaction logs using Python (Pandas)</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Delivered Tableau dashboard enabling CRM team to prioritize outreach — saving est. $800K annually</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">Retail Sales & Revenue Analytics Dashboard</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">Power BI</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Excel</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
-                      Uncovered $1.2M in untapped revenue opportunities through regional sales analysis
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Designed end-to-end Power BI dashboard tracking 15+ KPIs across 6 product categories</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Applied DAX time-intelligence functions for YoY and MoM variance analysis</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Identified underperforming SKUs via margin segmentation — led to 18% SKU rationalization</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">Supply Chain Demand Forecasting</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Time Series</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Excel</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
-                      Reduced excess inventory costs by 18% through accurate demand forecasting model
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Developed SARIMA and Prophet time series models on 3 years of weekly demand data</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Achieved MAPE of 8.3% — outperforming previous Excel-based forecast by 31%</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Automated weekly forecast refresh pipeline using Python scripts integrated with SQL Server</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">HR Analytics & Attrition Intelligence</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Tableau</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Logistic Regression</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
-                      Predicted employee attrition with 89% accuracy — enabling proactive retention strategy
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Analyzed IBM HR dataset (14K records, 35 features) using logistic regression and random forest</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Identified top 5 attrition drivers: overtime, commute distance, job satisfaction, tenure, and salary band</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Built interactive Tableau storyboard for HR leadership to drill into department-level attrition risk</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">Healthcare Data Quality & Analytics Pipeline</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">SQL</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">AWS S3</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Power BI</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
-                      Improved data quality from 71% to 97% accuracy across clinical reporting pipeline
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Designed SQL-based data profiling framework to detect nulls, duplicates, and schema drift across 500K+ records</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Automated ETL pipeline from raw CSVs on AWS S3 to a cleansed reporting layer in 4 hours vs. 3 days manually</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Delivered compliance-ready Power BI dashboard for clinical operations management</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100 group">
-                  <CardHeader>
-                    <CardTitle className="group-hover:text-purple-600 transition-colors">Market Basket Analysis for E-Commerce</CardTitle>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge className="bg-purple-100 text-purple-800">Python</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Apriori Algorithm</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Pandas</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Matplotlib</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-600 mb-4 font-medium text-purple-700">
-                      Increased cross-sell revenue by 15% through association rule-driven product recommendations
-                    </p>
-                    <ul className="list-none space-y-2 text-slate-600">
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Applied Apriori and FP-Growth algorithms on 200K+ transaction records to identify 80 high-confidence rules</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Segmented customers into 5 behavior clusters (RFM analysis) enabling personalized email campaigns</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1" />
-                        <span>Recommendations adopted by marketing team, driving a 15% lift in average order value within 60 days</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </section>
-
-          {/* Experience Section */}
-          <section id="experience" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Work Experience</h2>
-              </div>
-
-              <div className="relative border-l-2 border-purple-200 pl-8 ml-4 space-y-10">
-                <div className="absolute w-6 h-6 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full -left-3 top-0"></div>
-
-                <div className="relative group">
-                  <Card className="shadow-md hover:shadow-lg transition-all duration-300 border-purple-100 group-hover:border-purple-300">
-                    <CardHeader>
-                      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-2">
-                        <div>
-                          <CardTitle className="text-xl group-hover:text-purple-600 transition-colors">Senior System Engineer — Data & Quality Analytics</CardTitle>
-                          <p className="text-purple-600 font-medium">INFOSYS LTD., Pune, MH</p>
-                        </div>
-                        <Badge className="w-fit bg-purple-100 text-purple-800 group-hover:bg-purple-200 transition-colors">July 2022–Present</Badge>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="list-none space-y-3 text-slate-600">
-                        <li className="flex gap-2 group/item">
-                          <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
-                          <span className="group-hover/item:text-purple-600 transition-colors">
-                            Authored and executed 500+ SQL queries for large-scale data validation and business reporting across
-                            enterprise systems, consistently delivering analysis on 100K+ record datasets with zero production data incidents.
-                          </span>
-                        </li>
-                        <li className="flex gap-2 group/item">
-                          <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
-                          <span className="group-hover/item:text-purple-600 transition-colors">
-                            Designed and maintained structured data validation frameworks for RESTful API responses and microservices
-                            outputs, parsing complex JSON/XML payloads and flagging anomalies — reducing data defect leakage by 40%.
-                          </span>
-                        </li>
-                        <li className="flex gap-2 group/item">
-                          <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
-                          <span className="group-hover/item:text-purple-600 transition-colors">
-                            Built and automated data-driven reporting pipelines using Java, Maven, and CI/CD tools (Jenkins, Git),
-                            cutting manual reporting effort by 60% and enabling near real-time quality dashboards for stakeholders.
-                          </span>
-                        </li>
-                        <li className="flex gap-2 group/item">
-                          <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
-                          <span className="group-hover/item:text-purple-600 transition-colors">
-                            Translated ambiguous business requirements into measurable test scenarios and acceptance criteria,
-                            serving as the analytical bridge between product owners and engineering teams across 4 Agile squads.
-                          </span>
-                        </li>
-                        <li className="flex gap-2 group/item">
-                          <CheckCircle2 className="h-5 w-5 text-purple-600 flex-shrink-0 mt-1 group-hover/item:scale-110 transition-transform" />
-                          <span className="group-hover/item:text-purple-600 transition-colors">
-                            Delivered weekly executive KPI summaries and trend analysis reports using data extracted via SQL and
-                            visualized in Excel, directly informing sprint prioritization and resource allocation decisions.
-                          </span>
-                        </li>
-                      </ul>
-                    </CardContent>
-                  </Card>
+              <SectionHeading>About Me</SectionHeading>
+              <div className="grid md:grid-cols-2 gap-8 items-start">
+                <div className="space-y-4">
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                    I believe the right question, paired with the right data, can change everything. With a foundation in
+                    engineering and 3+ years at Infosys working across SQL-based data reporting, ETL pipelines, and
+                    enterprise system analytics, I&apos;ve developed a sharp intuition for where data breaks and where
+                    business decisions can be sharpened.
+                  </p>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                    My work sits at the crossroads of technical rigor and strategic storytelling — turning raw, noisy
+                    datasets into insights that stakeholders can act on immediately. I&apos;m now channeling that experience
+                    into a focused pivot toward Business Analytics & AI at the University of Colorado Denver, where I&apos;m
+                    particularly drawn to how machine learning models can operationalize business strategy.
+                  </p>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Education Section */}
-          <section id="education" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Education</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-300 ring-2 ring-purple-200">
-                  <CardHeader>
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <CardTitle className="text-purple-700">MS in Business Analytics & Artificial Intelligence</CardTitle>
-                        <p className="text-purple-600 font-medium mt-1">University of Colorado Denver</p>
-                      </div>
-                      <Badge className="bg-purple-600 text-white">Upcoming</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <p className="text-slate-600">Expected: 2025 – 2027</p>
-                    <p className="text-slate-600 text-sm">
-                      Focus areas: Machine Learning for Business, Advanced Analytics, AI Strategy, Data Visualization,
-                      Econometrics & Forecasting, Business Intelligence Systems
-                    </p>
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      <Badge className="bg-purple-100 text-purple-800">Machine Learning</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">AI Strategy</Badge>
-                      <Badge className="bg-purple-100 text-purple-800">Forecasting</Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Bachelor of Engineering in Civil Engineering</CardTitle>
-                    <p className="text-purple-600 font-medium">Savitribai Phule Pune University</p>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <p className="text-slate-600">July 2017 – June 2021</p>
-                    <p className="text-slate-600 text-sm">
-                      Strong foundation in quantitative reasoning, structural analysis, project management, and
-                      data-driven decision making — skills directly transferable to business analytics and operations research.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </section>
-
-          {/* Certifications Section */}
-          <section id="certifications" className="scroll-mt-20">
-            <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Certifications</h2>
-              </div>
-
-              <p className="text-slate-500 text-sm italic">
-                Currently completing additional Business Analytics certifications — Google Data Analytics Professional,
-                Microsoft Power BI (PL-300), and Tableau Desktop Specialist.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {[
-                  {
-                    title: "AWS Certified Cloud Practitioner",
-                    issuer: "Amazon Web Services",
-                    year: "2023",
-                    month: "December",
-                    image: `${basePath}/certifications/AWS Certified Cloud Practitioner_page-0001.jpg`
-                  },
-                  {
-                    title: "AWS Cloud Practitioner — Infosys",
-                    issuer: "Infosys (AWS)",
-                    year: "2023",
-                    month: "November",
-                    image: `${basePath}/certifications/AWS Cloud Practitioner - Infosys_page-0001.jpg`
-                  },
-                  {
-                    title: "MasterClass Software Testing with Jira & Agile",
-                    issuer: "Udemy",
-                    year: "2023",
-                    month: "November",
-                    image: `${basePath}/certifications/MasterClass Software Testing with Jira & Agile.jpg`
-                  },
-                  {
-                    title: "MySQL Associate",
-                    issuer: "Infosys",
-                    year: "2022",
-                    month: "September",
-                    image: `${basePath}/certifications/MySQL Associate_page-0001.jpg`
-                  },
-                  {
-                    title: "Java SE8 Developer",
-                    issuer: "Infosys",
-                    year: "2022",
-                    month: "October",
-                    image: `${basePath}/certifications/Java SE8 Developer_page-0001.jpg`
-                  },
-                  {
-                    title: "JavaScript Developer",
-                    issuer: "Infosys",
-                    year: "2022",
-                    month: "August",
-                    image: `${basePath}/certifications/JavaScript Developer_page-0001.jpg`
-                  },
-                  {
-                    title: "API Testing with Postman",
-                    issuer: "Infosys",
-                    year: "2022",
-                    month: "June",
-                    image: `${basePath}/certifications/API_Testing_With_Postman.jpeg`
-                  },
-                  {
-                    title: "Selenium Webdriver",
-                    issuer: "Infosys",
-                    year: "2022",
-                    month: "July",
-                    image: `${basePath}/certifications/Selenium Webdriver.jpeg`
-                  },
-                  {
-                    title: "Learn Test Management Using HP ALM",
-                    issuer: "Infosys",
-                    year: "2022",
-                    month: "May",
-                    image: `${basePath}/certifications/Learn Test Management Using HP ALM.jpeg`
-                  },
-                  {
-                    title: "Adobe Experience Manager",
-                    issuer: "Infosys",
-                    year: "2022",
-                    month: "April",
-                    image: `${basePath}/certifications/Adobe Experience Manager_page-0001.jpg`
-                  },
-                ].map((cert, index) => (
-                  <Card key={index} className="shadow-md hover:shadow-lg transition-shadow border-purple-100 overflow-hidden group">
-                    <div className="relative h-56 bg-gradient-to-br from-purple-50 to-pink-50">
-                      <div className="absolute inset-0 flex items-center justify-center p-6">
-                        <Image
-                          src={cert.image}
-                          alt={cert.title}
-                          width={300}
-                          height={300}
-                          className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105"
-                          style={{
-                            maxWidth: '100%',
-                            maxHeight: '100%',
-                            objectFit: 'contain'
-                          }}
-                        />
-                      </div>
-                    </div>
-                    <CardHeader className="pb-2">
-                      <CardTitle className="text-lg line-clamp-2">{cert.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <p className="text-purple-600 font-medium">{cert.issuer}</p>
-                          <Badge className="bg-purple-100 text-purple-800">{cert.month} {cert.year}</Badge>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              {/* Upcoming certifications */}
-              <div className="mt-8">
-                <h3 className="text-xl font-semibold text-slate-700 mb-4">In Progress / Planned</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-3">
                   {[
-                    { title: "Google Data Analytics Professional Certificate", issuer: "Google / Coursera", status: "In Progress" },
-                    { title: "Microsoft Power BI Data Analyst (PL-300)", issuer: "Microsoft", status: "Planned" },
-                    { title: "Tableau Desktop Specialist", issuer: "Salesforce / Tableau", status: "Planned" },
-                    { title: "IBM Data Science Professional Certificate", issuer: "IBM / Coursera", status: "In Progress" },
-                    { title: "AWS Certified Data Analytics – Specialty", issuer: "Amazon Web Services", status: "Planned" },
-                    { title: "Databricks Lakehouse Fundamentals", issuer: "Databricks", status: "Planned" },
-                  ].map((cert, index) => (
-                    <Card key={index} className="border-dashed border-purple-300 bg-purple-50/50">
-                      <CardContent className="pt-4 pb-4">
-                        <div className="flex flex-col gap-2">
-                          <p className="font-medium text-slate-700 text-sm">{cert.title}</p>
-                          <p className="text-purple-600 text-xs">{cert.issuer}</p>
-                          <Badge className={`w-fit text-xs ${cert.status === 'In Progress' ? 'bg-yellow-100 text-yellow-800' : 'bg-slate-100 text-slate-600'}`}>
-                            {cert.status}
-                          </Badge>
+                    { icon: <MapPin className="h-5 w-5 text-purple-600 dark:text-purple-400" />, label: "Location", value: "Denver, Colorado, United States" },
+                    { icon: <Mail className="h-5 w-5 text-purple-600 dark:text-purple-400" />, label: "Email", value: "sumedhapparande@gmail.com" },
+                    { icon: <Phone className="h-5 w-5 text-purple-600 dark:text-purple-400" />, label: "Phone", value: "+91 7744010096" },
+                  ].map(({ icon, label, value }) => (
+                    <Card key={label} className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
+                      <CardContent className="py-4">
+                        <div className="flex items-center gap-4">
+                          <div className="bg-purple-100 dark:bg-purple-900/40 p-2.5 rounded-full flex-shrink-0">{icon}</div>
+                          <div>
+                            <p className="text-xs font-medium text-slate-400 dark:text-slate-500">{label}</p>
+                            <p className="font-medium text-slate-700 dark:text-slate-200 text-sm">{value}</p>
+                          </div>
                         </div>
                       </CardContent>
                     </Card>
@@ -763,117 +167,352 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Contact Section */}
-          <section id="contact" className="scroll-mt-20">
+          {/* Skills */}
+          <section id="skills" className="scroll-mt-20">
             <div className="space-y-8 max-w-7xl mx-auto">
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-12 bg-gradient-to-r from-purple-600 to-pink-600"></div>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Contact Me</h2>
+              <SectionHeading>Technical Skills</SectionHeading>
+              <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm">
+                <SkillsTabs />
+              </div>
+            </div>
+          </section>
+
+          {/* Projects */}
+          <section id="projects" className="scroll-mt-20">
+            <div className="space-y-8 max-w-7xl mx-auto">
+              <SectionHeading>Analytics Projects</SectionHeading>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[
+                  {
+                    title: "Customer Churn Prediction Model",
+                    impact: "Reduced customer churn by 23% — est. $800K savings",
+                    tags: ["Python", "XGBoost", "SQL", "Tableau"],
+                    bullets: [
+                      "Built classification model on 120K records with 91% recall on at-risk customers",
+                      "Engineered 35 behavioral features from raw transaction logs using Pandas",
+                      "Delivered Tableau dashboard enabling CRM team to prioritize outreach in real time",
+                    ],
+                  },
+                  {
+                    title: "Retail Sales & Revenue Analytics Dashboard",
+                    impact: "Uncovered $1.2M in untapped revenue opportunities",
+                    tags: ["Power BI", "DAX", "SQL", "Python"],
+                    bullets: [
+                      "Designed end-to-end Power BI dashboard tracking 15+ KPIs across 6 product categories",
+                      "Applied DAX time-intelligence functions for YoY and MoM variance analysis",
+                      "Margin segmentation identified underperforming SKUs — drove 18% SKU rationalization",
+                    ],
+                  },
+                  {
+                    title: "Supply Chain Demand Forecasting",
+                    impact: "Reduced excess inventory costs by 18%",
+                    tags: ["Python", "SARIMA", "Prophet", "SQL Server"],
+                    bullets: [
+                      "Developed SARIMA & Prophet time-series models on 3 years of weekly demand data",
+                      "Achieved MAPE of 8.3% — outperforming prior Excel-based forecast by 31%",
+                      "Automated weekly refresh pipeline with Python + SQL Server integration",
+                    ],
+                  },
+                  {
+                    title: "HR Attrition Intelligence",
+                    impact: "Predicted employee attrition with 89% accuracy",
+                    tags: ["Python", "Logistic Regression", "Tableau", "SQL"],
+                    bullets: [
+                      "Analyzed IBM HR dataset (14K records, 35 features) using random forest & logistic regression",
+                      "Surfaced top 5 attrition drivers: overtime, commute, satisfaction, tenure, salary band",
+                      "Built Tableau storyboard for HR leadership drill-down by department & role",
+                    ],
+                  },
+                  {
+                    title: "Healthcare Data Quality Pipeline",
+                    impact: "Improved data accuracy from 71% to 97%",
+                    tags: ["SQL", "Python", "AWS S3", "Power BI"],
+                    bullets: [
+                      "SQL-based data profiling across 500K+ clinical records — detected nulls, dupes, schema drift",
+                      "Automated ETL from AWS S3 to cleansed reporting layer in 4 hrs vs. 3 days manually",
+                      "Delivered compliance-ready Power BI dashboard for clinical operations leadership",
+                    ],
+                  },
+                  {
+                    title: "Market Basket Analysis — E-Commerce",
+                    impact: "Drove 15% lift in average order value within 60 days",
+                    tags: ["Python", "Apriori", "RFM Analysis", "Matplotlib"],
+                    bullets: [
+                      "Applied Apriori & FP-Growth on 200K+ transactions to surface 80 high-confidence rules",
+                      "RFM segmentation split customers into 5 clusters enabling personalized campaigns",
+                      "Recommendations adopted by marketing team — directly measurable revenue attribution",
+                    ],
+                  },
+                ].map((project, i) => (
+                  <Card key={i} className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:shadow-lg dark:hover:shadow-slate-900/50 transition-all duration-300 group">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-lg text-slate-800 dark:text-slate-100 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                        {project.title}
+                      </CardTitle>
+                      <p className="text-sm font-semibold text-purple-600 dark:text-purple-400 mt-1">
+                        {project.impact}
+                      </p>
+                      <div className="flex gap-2 flex-wrap pt-1">
+                        {project.tags.map(tag => (
+                          <Badge key={tag} className="bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 border-0 text-xs font-medium">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2">
+                        {project.bullets.map((b, j) => (
+                          <li key={j} className="flex gap-2 text-sm text-slate-600 dark:text-slate-400">
+                            <CheckCircle2 className="h-4 w-4 text-purple-500 flex-shrink-0 mt-0.5" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Experience */}
+          <section id="experience" className="scroll-mt-20">
+            <div className="space-y-8 max-w-7xl mx-auto">
+              <SectionHeading>Work Experience</SectionHeading>
+              <div className="relative border-l-2 border-purple-200 dark:border-purple-800 pl-8 ml-4">
+                <div className="absolute w-5 h-5 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full -left-2.5 top-0 shadow-md shadow-purple-300 dark:shadow-purple-900"></div>
+                <Card className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-all">
+                  <CardHeader>
+                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3">
+                      <div>
+                        <CardTitle className="text-xl text-slate-800 dark:text-slate-100">
+                          Senior System Engineer — Data & Quality Analytics
+                        </CardTitle>
+                        <p className="text-purple-600 dark:text-purple-400 font-semibold mt-1">Infosys Ltd. · Pune, India</p>
+                      </div>
+                      <Badge className="w-fit bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 border-0 font-medium whitespace-nowrap">
+                        Jul 2022 – Present
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {[
+                        "Authored and executed 500+ SQL queries for large-scale data validation and business reporting across enterprise systems, consistently analyzing 100K+ record datasets with zero production data incidents.",
+                        "Designed structured data validation frameworks for RESTful API responses and microservices outputs — parsing JSON/XML payloads and flagging anomalies — reducing data defect leakage to production by 40%.",
+                        "Built and automated data-driven reporting pipelines using Java, Maven, and CI/CD tools (Jenkins, Git), cutting manual reporting effort by 60% and enabling near real-time quality dashboards for stakeholders.",
+                        "Served as the analytical bridge between product owners and engineering across 4 Agile squads — translating ambiguous business requirements into measurable acceptance criteria and data-driven test strategies.",
+                        "Delivered weekly executive KPI summaries and trend analysis reports via SQL-extracted data visualized in Excel, directly informing sprint prioritization and resource allocation decisions.",
+                      ].map((point, i) => (
+                        <li key={i} className="flex gap-3 text-sm text-slate-600 dark:text-slate-400">
+                          <CheckCircle2 className="h-4 w-4 text-purple-500 flex-shrink-0 mt-0.5" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+
+          {/* Education */}
+          <section id="education" className="scroll-mt-20">
+            <div className="space-y-8 max-w-7xl mx-auto">
+              <SectionHeading>Education</SectionHeading>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-purple-300 dark:border-purple-700 bg-white dark:bg-slate-800 shadow-md relative overflow-hidden">
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 to-pink-500"></div>
+                  <CardHeader>
+                    <div className="flex justify-between items-start gap-2">
+                      <div>
+                        <CardTitle className="text-lg text-slate-800 dark:text-slate-100">
+                          MS in Business Analytics & Artificial Intelligence
+                        </CardTitle>
+                        <p className="text-purple-600 dark:text-purple-400 font-semibold mt-1">University of Colorado Denver</p>
+                      </div>
+                      <Badge className="bg-purple-600 text-white border-0 whitespace-nowrap text-xs">Attending</Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">2025 – 2027</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                      Coursework: Machine Learning for Business, Advanced Analytics, AI Strategy, Data Visualization,
+                      Econometrics & Forecasting, Business Intelligence Systems
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {["Machine Learning", "AI Strategy", "Forecasting", "BI Systems"].map(tag => (
+                        <Badge key={tag} className="bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 border-0 text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
+                  <CardHeader>
+                    <CardTitle className="text-lg text-slate-800 dark:text-slate-100">
+                      Bachelor of Engineering — Civil Engineering
+                    </CardTitle>
+                    <p className="text-purple-600 dark:text-purple-400 font-semibold mt-1">Savitribai Phule Pune University</p>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">Jul 2017 – Jun 2021</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                      Strong foundation in quantitative reasoning, structural analysis, project management, and
+                      data-driven decision making — skills directly transferable to business analytics.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+
+          {/* Certifications */}
+          <section id="certifications" className="scroll-mt-20">
+            <div className="space-y-8 max-w-7xl mx-auto">
+              <SectionHeading>Certifications</SectionHeading>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {[
+                  { title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", month: "December", year: "2023", image: `${basePath}/certifications/AWS Certified Cloud Practitioner_page-0001.jpg` },
+                  { title: "AWS Cloud Practitioner — Infosys", issuer: "Infosys (AWS)", month: "November", year: "2023", image: `${basePath}/certifications/AWS Cloud Practitioner - Infosys_page-0001.jpg` },
+                  { title: "MasterClass: Software Testing with Jira & Agile", issuer: "Udemy", month: "November", year: "2023", image: `${basePath}/certifications/MasterClass Software Testing with Jira & Agile.jpg` },
+                  { title: "MySQL Associate", issuer: "Infosys", month: "September", year: "2022", image: `${basePath}/certifications/MySQL Associate_page-0001.jpg` },
+                  { title: "Java SE8 Developer", issuer: "Infosys", month: "October", year: "2022", image: `${basePath}/certifications/Java SE8 Developer_page-0001.jpg` },
+                  { title: "JavaScript Developer", issuer: "Infosys", month: "August", year: "2022", image: `${basePath}/certifications/JavaScript Developer_page-0001.jpg` },
+                  { title: "API Testing with Postman", issuer: "Infosys", month: "June", year: "2022", image: `${basePath}/certifications/API_Testing_With_Postman.jpeg` },
+                  { title: "Selenium Webdriver", issuer: "Infosys", month: "July", year: "2022", image: `${basePath}/certifications/Selenium Webdriver.jpeg` },
+                  { title: "Learn Test Management Using HP ALM", issuer: "Infosys", month: "May", year: "2022", image: `${basePath}/certifications/Learn Test Management Using HP ALM.jpeg` },
+                  { title: "Adobe Experience Manager", issuer: "Infosys", month: "April", year: "2022", image: `${basePath}/certifications/Adobe Experience Manager_page-0001.jpg` },
+                ].map((cert, i) => (
+                  <Card key={i} className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden hover:shadow-lg transition-all duration-300 group">
+                    <div className="relative h-48 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-slate-700 dark:to-slate-800 p-4 flex items-center justify-center">
+                      <Image
+                        src={cert.image}
+                        alt={cert.title}
+                        width={280}
+                        height={200}
+                        className="object-contain max-h-40 w-auto transition-transform duration-300 group-hover:scale-105"
+                        style={{ maxWidth: '100%', objectFit: 'contain' }}
+                      />
+                    </div>
+                    <CardHeader className="pb-2 pt-4">
+                      <CardTitle className="text-base leading-snug text-slate-800 dark:text-slate-100 line-clamp-2">{cert.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-0">
+                      <div className="flex justify-between items-center">
+                        <p className="text-sm font-medium text-purple-600 dark:text-purple-400">{cert.issuer}</p>
+                        <Badge className="bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 border-0 text-xs">
+                          {cert.month} {cert.year}
+                        </Badge>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* In-progress */}
+              <div>
+                <h3 className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-4">In Progress & Planned</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                  {[
+                    { title: "Google Data Analytics Professional Certificate", issuer: "Google / Coursera", status: "In Progress" },
+                    { title: "IBM Data Science Professional Certificate", issuer: "IBM / Coursera", status: "In Progress" },
+                    { title: "Microsoft Power BI Data Analyst (PL-300)", issuer: "Microsoft", status: "Planned" },
+                    { title: "Tableau Desktop Specialist", issuer: "Salesforce / Tableau", status: "Planned" },
+                    { title: "AWS Certified Data Analytics – Specialty", issuer: "Amazon Web Services", status: "Planned" },
+                    { title: "Databricks Lakehouse Fundamentals", issuer: "Databricks", status: "Planned" },
+                  ].map((cert, i) => (
+                    <div key={i} className="border border-dashed border-purple-300 dark:border-purple-700/60 bg-purple-50/60 dark:bg-slate-800/60 rounded-xl p-4 space-y-2">
+                      <p className="font-medium text-slate-700 dark:text-slate-200 text-sm leading-snug">{cert.title}</p>
+                      <p className="text-purple-600 dark:text-purple-400 text-xs">{cert.issuer}</p>
+                      <Badge className={`w-fit text-xs border-0 ${cert.status === 'In Progress' ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400'}`}>
+                        {cert.status}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Contact */}
+          <section id="contact" className="scroll-mt-20">
+            <div className="space-y-8 max-w-7xl mx-auto">
+              <SectionHeading>Contact Me</SectionHeading>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div className="space-y-6">
-                  <p className="text-lg text-slate-600">
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
                     I&apos;m actively exploring opportunities in Business Analytics, Data Analytics, and Business Intelligence —
-                    as well as graduate program collaborations and research partnerships. Let&apos;s connect!
+                    as well as graduate research collaborations. If you&apos;re hiring for data-driven roles or would like to
+                    connect, I&apos;d love to hear from you.
                   </p>
-
                   <div className="space-y-4">
-                    <div className="flex items-center gap-4">
-                      <div className="bg-purple-100 p-3 rounded-full">
-                        <Mail className="h-5 w-5 text-purple-600" />
+                    {[
+                      { icon: <Mail className="h-5 w-5 text-purple-600 dark:text-purple-400" />, label: "Email", content: "sumedhapparande@gmail.com", href: "mailto:sumedhapparande@gmail.com" },
+                      { icon: <Phone className="h-5 w-5 text-purple-600 dark:text-purple-400" />, label: "Phone", content: "+91 7744010096", href: "tel:+917744010096" },
+                      { icon: <Linkedin className="h-5 w-5 text-purple-600 dark:text-purple-400" />, label: "LinkedIn", content: "linkedin.com/in/sumedha-parande", href: "https://linkedin.com/in/sumedha-parande/" },
+                      { icon: <MapPin className="h-5 w-5 text-purple-600 dark:text-purple-400" />, label: "Location", content: "Denver, Colorado, United States", href: null },
+                    ].map(({ icon, label, content, href }) => (
+                      <div key={label} className="flex items-center gap-4">
+                        <div className="bg-purple-100 dark:bg-purple-900/40 p-2.5 rounded-full flex-shrink-0">{icon}</div>
+                        <div>
+                          <p className="text-xs font-medium text-slate-400 dark:text-slate-500">{label}</p>
+                          {href ? (
+                            <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
+                              className="text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center gap-1">
+                              {content}
+                              {href.startsWith('http') && <ExternalLink className="h-3 w-3" />}
+                            </a>
+                          ) : (
+                            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{content}</p>
+                          )}
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="font-medium">Email</h3>
-                        <p className="text-slate-600">sumedhapparande@gmail.com</p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <div className="bg-purple-100 p-3 rounded-full">
-                        <Phone className="h-5 w-5 text-purple-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-medium">Phone</h3>
-                        <p className="text-slate-600">+91 7744010096</p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <div className="bg-purple-100 p-3 rounded-full">
-                        <Linkedin className="h-5 w-5 text-purple-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-medium">LinkedIn</h3>
-                        <a
-                          href="https://linkedin.com/in/sumedha-parande/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-purple-600 hover:underline flex items-center gap-1"
-                        >
-                          linkedin.com/in/sumedha-parande
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <div className="bg-purple-100 p-3 rounded-full">
-                        <MapPin className="h-5 w-5 text-purple-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-medium">Location</h3>
-                        <p className="text-slate-600">Pune, Maharashtra, India</p>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
 
-                <Card className="shadow-md hover:shadow-lg transition-shadow border-purple-100">
-                  <CardHeader>
-                    <CardTitle>Send Me a Message</CardTitle>
+                <Card className="border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="text-slate-800 dark:text-slate-100">Send a Message</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <form className="space-y-4">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <label htmlFor="name" className="text-sm font-medium">Name</label>
-                          <input
-                            id="name"
-                            type="text"
-                            className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600 border-purple-100 bg-white"
-                            placeholder="Your Name"
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <label htmlFor="email" className="text-sm font-medium">Email</label>
-                          <input
-                            id="email"
-                            type="email"
-                            className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600 border-purple-100 bg-white"
-                            placeholder="Your Email"
-                          />
-                        </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        {["Name", "Email"].map(field => (
+                          <div key={field} className="space-y-1.5">
+                            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{field}</label>
+                            <input
+                              type={field === "Email" ? "email" : "text"}
+                              placeholder={`Your ${field}`}
+                              className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                            />
+                          </div>
+                        ))}
                       </div>
-                      <div className="space-y-2">
-                        <label htmlFor="subject" className="text-sm font-medium">Subject</label>
+                      <div className="space-y-1.5">
+                        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Subject</label>
                         <input
-                          id="subject"
                           type="text"
-                          className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600 border-purple-100 bg-white"
                           placeholder="Subject"
+                          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
                         />
                       </div>
-                      <div className="space-y-2">
-                        <label htmlFor="message" className="text-sm font-medium">Message</label>
+                      <div className="space-y-1.5">
+                        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Message</label>
                         <textarea
-                          id="message"
                           rows={4}
-                          className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600 border-purple-100 bg-white"
-                          placeholder="Your Message"
-                        ></textarea>
+                          placeholder="Your message..."
+                          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition resize-none"
+                        />
                       </div>
-                      <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">Send Message</Button>
+                      <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium">
+                        Send Message
+                      </Button>
                     </form>
                   </CardContent>
                 </Card>
@@ -883,47 +522,46 @@ export default function Home() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t bg-white py-8">
+        <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8 mt-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="text-center md:text-left">
-                <p className="font-semibold text-lg bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Sumedha Parande</p>
-                <p className="text-slate-600">Business Analytics & Data Intelligence Professional</p>
+              <div>
+                <p className="font-bold text-lg bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+                  Sumedha Parande
+                </p>
+                <p className="text-sm text-slate-500 dark:text-slate-500">Business Analytics & Data Intelligence Professional</p>
               </div>
-
-              <div className="flex gap-4">
-                <a
-                  href="https://linkedin.com/in/sumedha-parande/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-slate-100 p-2 rounded-full hover:bg-purple-100 transition-colors"
-                >
-                  <Linkedin className="h-5 w-5 text-slate-600 hover:text-purple-600" />
-                  <span className="sr-only">LinkedIn</span>
-                </a>
-                <a
-                  href="mailto:sumedhapparande@gmail.com"
-                  className="bg-slate-100 p-2 rounded-full hover:bg-purple-100 transition-colors"
-                >
-                  <Mail className="h-5 w-5 text-slate-600 hover:text-purple-600" />
-                  <span className="sr-only">Email</span>
-                </a>
-                <a
-                  href="https://github.com/sumedhaparande"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-slate-100 p-2 rounded-full hover:bg-purple-100 transition-colors"
-                >
-                  <Github className="h-5 w-5 text-slate-600 hover:text-purple-600" />
-                  <span className="sr-only">GitHub</span>
-                </a>
+              <div className="flex gap-3">
+                {[
+                  { href: "https://linkedin.com/in/sumedha-parande/", icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn" },
+                  { href: "mailto:sumedhapparande@gmail.com", icon: <Mail className="h-5 w-5" />, label: "Email" },
+                  { href: "https://github.com/sumedhaparande", icon: <Github className="h-5 w-5" />, label: "GitHub" },
+                ].map(({ href, icon, label }) => (
+                  <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
+                    className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-purple-100 dark:hover:bg-purple-900/40 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
+                    {icon}
+                    <span className="sr-only">{label}</span>
+                  </a>
+                ))}
               </div>
-
-              <p className="text-sm text-slate-500">© {new Date().getFullYear()} Sumedha Parande. All rights reserved.</p>
+              <p className="text-xs text-slate-400 dark:text-slate-600">
+                © {new Date().getFullYear()} Sumedha Parande. All rights reserved.
+              </p>
             </div>
           </div>
         </footer>
       </div>
     </Suspense>
+  )
+}
+
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="h-1 w-10 rounded-full bg-gradient-to-r from-purple-600 to-pink-500"></div>
+      <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+        {children}
+      </h2>
+    </div>
   )
 }
